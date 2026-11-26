@@ -1,0 +1,1449 @@
+<!doctype html>
+<html lang="en" class="scroll-smooth">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <link rel="icon" type="image/svg+xml" href="favicon.svg" />
+  <title>CEYLON BREW HOUSE | Artisanal Coffee Lounge & Roastery</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400..900;1,400..900&family=Plus+Jakarta+Sans:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+  <!-- Tailwind CSS CDN -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <!-- Lucide Icons CDN -->
+  <script src="https://unpkg.com/lucide@latest"></script>
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          colors: {
+            coffee: {
+              50: '#fbf8f5',
+              100: '#f6f0ea',
+              200: '#eadccf',
+              300: '#dbc0ad',
+              400: '#c59d83',
+              500: '#b17d5e',
+              600: '#9b6348',
+              700: '#7e4c38',
+              800: '#673e30',
+              900: '#40241b',
+              950: '#1e0e09',
+            },
+            espresso: {
+              base: '#0c0a09',
+              card: '#161311',
+              surface: '#1f1b18',
+              border: '#2e2621',
+              gold: '#d4af37',
+              amber: '#e59866'
+            }
+          },
+          fontFamily: {
+            serif: ['"Playfair Display"', 'Georgia', 'serif'],
+            sans: ['"Plus Jakarta Sans"', 'Inter', 'sans-serif'],
+          }
+        }
+      }
+    }
+  </script>
+  <style>
+    body {
+      background-color: #0b0908;
+      color: #f3ede7;
+      overflow-x: hidden;
+    }
+    ::-webkit-scrollbar {
+      width: 8px;
+    }
+    ::-webkit-scrollbar-track {
+      background: #0b0908;
+    }
+    ::-webkit-scrollbar-thumb {
+      background: #2e2621;
+      border-radius: 4px;
+    }
+    ::-webkit-scrollbar-thumb:hover {
+      background: #b17d5e;
+    }
+    .hero-glow {
+      box-shadow: 0 0 60px 10px rgba(181, 125, 94, 0.12);
+    }
+    @keyframes fadeIn {
+      from { opacity: 0; transform: scale(0.98); }
+      to { opacity: 1; transform: scale(1); }
+    }
+    .animate-modal {
+      animation: fadeIn 0.2s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+    }
+    @keyframes heroFadeUp {
+      0% {
+        opacity: 0;
+        transform: translateY(28px);
+      }
+      100% {
+        opacity: 1;
+        transform: translateY(0);
+      }
+    }
+    @keyframes heroImageZoom {
+      0% {
+        opacity: 0;
+        transform: scale(1.18);
+      }
+      100% {
+        opacity: 1;
+        transform: scale(1.05);
+      }
+    }
+    @keyframes pulseGlow {
+      0%, 100% {
+        box-shadow: 0 0 20px -3px rgba(217, 119, 6, 0.4);
+      }
+      50% {
+        box-shadow: 0 0 35px 2px rgba(245, 158, 11, 0.65);
+      }
+    }
+    .animate-hero-bg {
+      animation: heroImageZoom 1.8s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+    }
+    .hero-item {
+      opacity: 0;
+      animation: heroFadeUp 0.9s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+    }
+    .delay-1 { animation-delay: 0.15s; }
+    .delay-2 { animation-delay: 0.35s; }
+    .delay-3 { animation-delay: 0.55s; }
+    .delay-4 { animation-delay: 0.75s; }
+    .delay-5 { animation-delay: 0.95s; }
+    .btn-pulse {
+      animation: pulseGlow 3s infinite ease-in-out;
+    }
+    /* Parallax & Scroll Reveal */
+    .reveal-item {
+      opacity: 0;
+      transform: translateY(36px);
+      transition: opacity 0.8s cubic-bezier(0.16, 1, 0.3, 1), transform 0.8s cubic-bezier(0.16, 1, 0.3, 1);
+      will-change: opacity, transform;
+    }
+    .reveal-item.is-visible {
+      opacity: 1;
+      transform: translateY(0);
+    }
+    .reveal-delay-1 { transition-delay: 0.1s; }
+    .reveal-delay-2 { transition-delay: 0.25s; }
+    .reveal-delay-3 { transition-delay: 0.4s; }
+    /* Slide In Reveal for Menu Cards */
+    .slide-in-item {
+      opacity: 0;
+      transform: translateX(-36px);
+      transition: opacity 0.65s cubic-bezier(0.16, 1, 0.3, 1), transform 0.65s cubic-bezier(0.16, 1, 0.3, 1);
+      will-change: opacity, transform;
+    }
+    .slide-in-item.is-visible {
+      opacity: 1;
+      transform: translateX(0);
+    }
+    /* Text Blur Reveal inside Menu Cards */
+    .text-reveal-wrap {
+      overflow: visible;
+    }
+    .text-reveal-inner {
+      filter: blur(10px);
+      transform: translateY(14px);
+      opacity: 0;
+      transition: filter 0.7s cubic-bezier(0.16, 1, 0.3, 1), transform 0.7s cubic-bezier(0.16, 1, 0.3, 1), opacity 0.6s ease;
+      will-change: filter, transform, opacity;
+    }
+    .slide-in-item.is-visible .text-reveal-inner {
+      filter: blur(0px);
+      transform: translateY(0);
+      opacity: 1;
+    }
+    .slide-in-item.is-visible .text-reveal-delay-1 { transition-delay: 0.12s; }
+    .slide-in-item.is-visible .text-reveal-delay-2 { transition-delay: 0.22s; }
+    .slide-in-item.is-visible .text-reveal-delay-3 { transition-delay: 0.32s; }
+    /* Tracking Animation (Letter-Spacing Reveal) */
+    .tracking-reveal {
+      opacity: 0;
+      letter-spacing: 0.35em;
+      filter: blur(6px);
+      transition: letter-spacing 1.1s cubic-bezier(0.16, 1, 0.3, 1), opacity 0.9s ease, filter 0.9s ease;
+      will-change: letter-spacing, opacity, filter;
+    }
+    .tracking-reveal.is-visible {
+      opacity: 1;
+      letter-spacing: normal;
+      filter: blur(0px);
+    }
+    .tracking-reveal-wide.is-visible {
+      letter-spacing: 0.1em;
+    }
+    /* Word by Word Reveal */
+    .word-reveal-word {
+      display: inline-block;
+      opacity: 0;
+      transform: translateY(12px);
+      filter: blur(4px);
+      transition: opacity 0.45s ease, transform 0.45s cubic-bezier(0.16, 1, 0.3, 1), filter 0.45s ease;
+      will-change: opacity, transform, filter;
+    }
+    .word-reveal.is-visible .word-reveal-word {
+      opacity: 1;
+      transform: translateY(0);
+      filter: blur(0px);
+    }
+    @media (prefers-reduced-motion: reduce) {
+      .reveal-item, .slide-in-item, .text-reveal-inner, .tracking-reveal, .word-reveal-word {
+        opacity: 1;
+        transform: none;
+        letter-spacing: normal;
+        filter: none;
+        transition: none;
+      }
+    }
+  </style>
+</head>
+<body class="selection:bg-amber-700 selection:text-white">
+
+  <!-- TOP ANNOUNCEMENT BAR -->
+  <div class="bg-[#181310] border-b border-[#2b211a] py-2 px-4 text-xs tracking-wider text-amber-200/90 text-center flex items-center justify-center gap-2">
+    <i data-lucide="sparkles" class="w-3.5 h-3.5 text-amber-400 animate-pulse"></i>
+    <span>Experience the Art of Extraction — Roasted Fresh Daily from High-Altitude Geisha Beans</span>
+    <a href="#menu" class="hidden md:inline-block bg-amber-500/20 hover:bg-amber-500/35 text-amber-300 hover:text-amber-200 px-2.5 py-0.5 rounded-full text-[10px] font-semibold border border-amber-500/30 hover:border-amber-400/60 transition-all cursor-pointer">TASTE THE MAGIC</a>
+  </div>
+
+  <!-- NAVIGATION BAR -->
+  <nav id="navbar" class="sticky top-0 z-40 transition-all duration-300 border-b border-transparent py-4 bg-[#0d0b09]/90 backdrop-blur-md">
+    <div class="max-w-7xl mx-auto px-6 flex items-center justify-between">
+      <div class="flex items-center gap-3">
+        <div class="w-10 h-10 rounded-full bg-gradient-to-br from-amber-500 to-amber-800 flex items-center justify-center text-white shadow-lg shadow-amber-900/40">
+          <i data-lucide="coffee" class="w-5 h-5"></i>
+        </div>
+        <div>
+          <span class="font-serif text-2xl font-bold tracking-wider text-white">CEYLON BREW HOUSE</span>
+          <p class="text-[10px] uppercase tracking-widest text-amber-400/80 -mt-1 font-semibold">Specialty Sri Lankan Tea and Coffee Café</p>
+        </div>
+      </div>
+
+      <div class="hidden md:flex items-center gap-6 lg:gap-7 text-sm font-medium text-stone-300">
+        <a href="#hero" class="hover:text-amber-400 transition-colors">Home</a>
+        <a href="#story" class="hover:text-amber-400 transition-colors">About / Our Story</a>
+        <a href="#menu" class="hover:text-amber-400 transition-colors">Menu</a>
+        <a href="gift-packs.html" class="hover:text-amber-400 transition-colors">Gift Packs</a>
+        <a href="#menu" class="hover:text-amber-400 transition-colors">Gallery</a>
+        <a href="#reserve" class="hover:text-amber-400 transition-colors">Contact & Reservations</a>
+      </div>
+
+      <div class="flex items-center gap-4">
+        <button 
+          onclick="openCart()"
+          class="relative p-2.5 rounded-full bg-[#1b1612] hover:bg-[#251e18] border border-[#382b22] text-amber-300 transition-all hover:scale-105 active:scale-95"
+          aria-label="Shopping Cart"
+        >
+          <i data-lucide="shopping-bag" class="w-5 h-5"></i>
+          <span id="cart-badge" class="hidden absolute -top-1 -right-1 bg-gradient-to-r from-amber-500 to-amber-600 text-stone-950 text-xs font-black w-5 h-5 rounded-full flex items-center justify-center shadow-md animate-bounce">
+            0
+          </span>
+        </button>
+        <a 
+          href="#reserve"
+          class="hidden sm:inline-flex items-center gap-2 px-5 py-2.5 rounded-full bg-gradient-to-r from-amber-600 to-amber-700 hover:from-amber-500 hover:to-amber-600 text-white text-xs font-semibold uppercase tracking-wider transition-all shadow-lg shadow-amber-950/60 hover:shadow-amber-700/30 active:scale-95"
+        >
+          Book Lounge
+        </a>
+      </div>
+    </div>
+  </nav>
+
+  <!-- HERO SECTION - DIRECT DESIGN INTEGRATION -->
+  <section id="hero" class="relative min-h-[90vh] flex items-center overflow-hidden border-b border-[#221a15]">
+    <!-- Background Image Container -->
+    <div id="hero-parallax" class="absolute inset-0 z-0 will-change-transform">
+      <img 
+        src="hero-coffee.jpg" 
+        alt="Espresso surrounded by scattered coffee beans on dark surface" 
+        class="w-full h-full object-cover object-right md:object-center brightness-[0.80] contrast-[1.08] scale-105 animate-hero-bg transition-transform duration-1000 ease-out"
+      />
+      <!-- Rich dark vignette overlay matching the PDF photo aesthetic -->
+      <div class="absolute inset-0 bg-gradient-to-r from-[#0b0908] via-[#0b0908]/85 to-transparent md:w-3/5"></div>
+      <div class="absolute inset-0 bg-gradient-to-t from-[#0b0908] via-transparent to-[#0b0908]/40"></div>
+    </div>
+
+    <!-- Content Container -->
+    <div class="relative z-10 max-w-7xl mx-auto px-6 py-20 w-full">
+      <div class="max-w-2xl space-y-6">
+        <div class="hero-item delay-1 inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-amber-900/30 border border-amber-500/30 text-amber-300 text-xs tracking-widest uppercase font-semibold backdrop-blur-md">
+          <i data-lucide="flame" class="w-3.5 h-3.5 text-amber-400"></i>
+          <span>Small Batch Hand-Roasted Daily</span>
+        </div>
+
+        <h1 class="hero-item delay-2 font-serif text-5xl md:text-7xl font-bold leading-[1.1] text-white">
+          Every Sip is a <br />
+          <span class="bg-gradient-to-r from-amber-200 via-amber-400 to-amber-600 bg-clip-text text-transparent italic">
+            Masterpiece.
+          </span>
+        </h1>
+
+        <p class="hero-item delay-3 text-stone-300 text-base md:text-lg font-light leading-relaxed max-w-xl">
+          Immerse your senses in single-origin specialty coffees, delicately handcrafted latte art, and rich espresso crema extracted on volcanic dark stone.
+        </p>
+
+        <!-- Quick Metrics -->
+        <div class="hero-item delay-4 grid grid-cols-3 gap-4 pt-3 border-t border-[#30231b] max-w-md">
+          <div>
+            <span class="block font-serif text-2xl font-bold text-amber-400">92°C</span>
+            <span class="text-xs text-stone-400 uppercase tracking-wider">Exact Extraction</span>
+          </div>
+          <div>
+            <span class="block font-serif text-2xl font-bold text-amber-400">100%</span>
+            <span class="text-xs text-stone-400 uppercase tracking-wider">Arabica Geisha</span>
+          </div>
+          <div>
+            <span class="block font-serif text-2xl font-bold text-amber-400">4.9 ★</span>
+            <span class="text-xs text-stone-400 uppercase tracking-wider">2,400+ Reviews</span>
+          </div>
+        </div>
+
+        <!-- CTA Buttons -->
+        <div class="hero-item delay-5 flex flex-wrap items-center gap-4 pt-4">
+          <a 
+            href="#menu"
+            class="btn-pulse px-8 py-3.5 rounded-full bg-gradient-to-r from-amber-500 to-amber-700 hover:from-amber-400 hover:to-amber-600 text-stone-950 font-bold text-sm uppercase tracking-wider transition-all shadow-xl shadow-amber-900/30 hover:scale-105 active:scale-95 flex items-center gap-2"
+          >
+            <span>Explore The Menu</span>
+            <i data-lucide="chevron-right" class="w-4 h-4"></i>
+          </a>
+          <button 
+            onclick="openModalById('1')"
+            class="px-7 py-3.5 rounded-full bg-[#181310]/80 hover:bg-[#251d18] border border-[#443226] text-white text-sm font-medium tracking-wide transition-all backdrop-blur-md flex items-center gap-2 hover:border-amber-500/60"
+          >
+            <i data-lucide="heart" class="w-4 h-4 text-amber-400 fill-amber-400"></i>
+            <span>Order Featured Latte (LKR 1,450)</span>
+          </button>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- THE COFFEE EXPERIENCE / CRAFTSMANSHIP -->
+  <section id="story" class="py-24 px-6 max-w-7xl mx-auto">
+    <div class="reveal-item text-center max-w-3xl mx-auto mb-16 space-y-3">
+      <span class="text-xs font-semibold tracking-widest uppercase text-amber-500">Uncompromising Standard</span>
+      <h2 class="font-serif text-3xl md:text-5xl font-bold text-white">Why Our Roast Tastes Sublime</h2>
+      <p class="text-stone-400 text-sm md:text-base leading-relaxed">
+        From misty volcanic hillsides to your hand-painted ceramic cup, our baristas calibrate humidity, grind size, and water mineral composition twice every single day.
+      </p>
+    </div>
+
+    <div class="grid md:grid-cols-3 gap-8">
+      <!-- 01. Our Heritage -->
+      <div class="reveal-item reveal-delay-1 parallax-card bg-[#14100d] border border-[#261f1a] rounded-2xl overflow-hidden hover:border-amber-600/50 transition-all group flex flex-col shadow-xl" data-speed="0.04">
+        <div class="relative h-48 overflow-hidden">
+          <img src="card-heritage.jpg" alt="Our Heritage - Ceylon Tea" class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-700 brightness-90">
+          <div class="absolute inset-0 bg-gradient-to-t from-[#14100d] via-transparent to-transparent"></div>
+        </div>
+        <div class="p-6 pt-2 flex-1 flex flex-col justify-between">
+          <div>
+            <h3 class="font-serif text-xl font-bold text-white mb-2 group-hover:text-amber-300 transition-colors">01. Our Heritage</h3>
+            <p class="text-sm text-stone-400 leading-relaxed">
+              Inspired by the rich heritage of Ceylon tea, we celebrate Sri Lanka's unique flavours and traditions in every cup.
+            </p>
+          </div>
+        </div>
+      </div>
+
+      <!-- 02. Our Passion -->
+      <div class="reveal-item reveal-delay-2 parallax-card bg-[#14100d] border border-[#261f1a] rounded-2xl overflow-hidden hover:border-amber-600/50 transition-all group flex flex-col shadow-xl" data-speed="0.08">
+        <div class="relative h-48 overflow-hidden">
+          <img src="card-passion.jpg" alt="Our Passion - Barista Crafting Coffee" class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-700 brightness-90">
+          <div class="absolute inset-0 bg-gradient-to-t from-[#14100d] via-transparent to-transparent"></div>
+        </div>
+        <div class="p-6 pt-2 flex-1 flex flex-col justify-between">
+          <div>
+            <h3 class="font-serif text-xl font-bold text-white mb-2 group-hover:text-amber-300 transition-colors">02. Our Passion</h3>
+            <p class="text-sm text-stone-400 leading-relaxed">
+              We bring together carefully selected teas, local coffee and delicious treats, crafted with passion and care.
+            </p>
+          </div>
+        </div>
+      </div>
+
+      <!-- 03. Our Experience -->
+      <div class="reveal-item reveal-delay-3 parallax-card bg-[#14100d] border border-[#261f1a] rounded-2xl overflow-hidden hover:border-amber-600/50 transition-all group flex flex-col shadow-xl" data-speed="0.12">
+        <div class="relative h-48 overflow-hidden">
+          <img src="card-experience.jpg" alt="Our Experience - Welcoming Cafe Space" class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-700 brightness-90">
+          <div class="absolute inset-0 bg-gradient-to-t from-[#14100d] via-transparent to-transparent"></div>
+        </div>
+        <div class="p-6 pt-2 flex-1 flex flex-col justify-between">
+          <div>
+            <h3 class="font-serif text-xl font-bold text-white mb-2 group-hover:text-amber-300 transition-colors">03. Our Experience</h3>
+            <p class="text-sm text-stone-400 leading-relaxed">
+              More than just a café, we create a welcoming space where people can relax, connect and enjoy beautiful moments.
+            </p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- INTERACTIVE COFFEE MENU -->
+  <section id="menu" class="py-20 bg-[#0e0b09] border-y border-[#201813]">
+    <div class="max-w-7xl mx-auto px-6">
+      <div class="flex flex-col md:flex-row md:items-end justify-between mb-12 gap-6">
+        <div>
+          <span class="text-xs font-semibold tracking-widest uppercase text-amber-500">Curated Offerings</span>
+          <h2 class="font-serif text-3xl md:text-5xl font-bold text-white mt-1">Signature Menu</h2>
+          <p class="text-stone-400 text-sm mt-2">Select any item to customize roast, milk, and sweetness.</p>
+        </div>
+
+        <!-- Category Tabs -->
+        <div class="flex flex-wrap gap-2 p-1.5 rounded-full bg-[#17120e] border border-[#2a1f18] self-start md:self-auto" id="category-tabs">
+          <button onclick="filterCategory('tea')" class="cat-btn px-4 py-2 rounded-full text-xs font-medium bg-gradient-to-r from-amber-600 to-amber-700 text-white shadow-md" data-category="tea">1. Ceylon Signature Tea</button>
+          <button onclick="filterCategory('coffee')" class="cat-btn px-4 py-2 rounded-full text-xs font-medium text-stone-400 hover:text-white" data-category="coffee">2. Specialty Coffee</button>
+          <button onclick="filterCategory('drinks')" class="cat-btn px-4 py-2 rounded-full text-xs font-medium text-stone-400 hover:text-white" data-category="drinks">3. Fresh Drinks</button>
+          <button onclick="filterCategory('shorteats')" class="cat-btn px-4 py-2 rounded-full text-xs font-medium text-stone-400 hover:text-white" data-category="shorteats">4. Sri Lankan Short Eats</button>
+          <button onclick="filterCategory('desserts')" class="cat-btn px-4 py-2 rounded-full text-xs font-medium text-stone-400 hover:text-white" data-category="desserts">5. Desserts & Sweet Treats</button>
+        </div>
+      </div>
+
+      <!-- Menu Grid -->
+      <div id="menu-grid" class="grid sm:grid-cols-2 lg:grid-cols-4 gap-6">
+        <!-- Dynamically injected via JavaScript -->
+      </div>
+    </div>
+  </section>
+
+  <!-- BEAN ROAST PROFILES -->
+  <section id="roast" class="py-24 px-6 max-w-7xl mx-auto">
+    <div class="text-center max-w-3xl mx-auto mb-16 space-y-3">
+      <span class="reveal-item tracking-reveal tracking-reveal-wide inline-block text-xs font-semibold uppercase text-amber-500">The Alchemy of Roast</span>
+      <h2 class="reveal-item tracking-reveal reveal-delay-1 font-serif text-3xl md:text-5xl font-bold text-white">Select Your Roast Spectrum</h2>
+      <p class="reveal-item tracking-reveal reveal-delay-2 text-stone-400 text-sm md:text-base leading-relaxed">
+        Each bean is pulled at its peak aroma point, highlighted by our master roaster's touch.
+      </p>
+    </div>
+
+    <div class="grid md:grid-cols-3 gap-8">
+      <!-- Light Roast -->
+      <div class="bg-[#14100d] border border-[#2b2019] rounded-2xl p-7 relative">
+        <div class="inline-block px-3 py-1 bg-amber-400/10 text-amber-300 border border-amber-400/20 rounded-full text-xs font-semibold mb-4">Light Roast • 196°C</div>
+        <h3 class="word-reveal font-serif text-2xl font-bold text-white mb-2">Highland Blossom</h3>
+        <p class="word-reveal text-stone-400 text-xs leading-relaxed mb-4">Bright acidity with delicate bergamot, orange blossom, and wild honey undertones. Perfect for Chemex & pour-overs.</p>
+        <div class="h-2 w-full bg-stone-800 rounded-full overflow-hidden">
+          <div class="h-full bg-amber-400 w-1/3"></div>
+        </div>
+      </div>
+
+      <!-- Medium Roast -->
+      <div class="bg-[#17120e] border border-amber-600/40 rounded-2xl p-7 relative shadow-xl shadow-amber-950/20">
+        <div class="inline-block px-3 py-1 bg-amber-500/20 text-amber-400 border border-amber-500/30 rounded-full text-xs font-semibold mb-4">Medium Roast • 208°C (Signature)</div>
+        <h3 class="word-reveal font-serif text-2xl font-bold text-white mb-2">Velvet Amber</h3>
+        <p class="word-reveal text-stone-400 text-xs leading-relaxed mb-4">Perfect balance of toasted hazelnut, milk chocolate, and velvety caramel sweetness. The foundation of our Heart Latte.</p>
+        <div class="h-2 w-full bg-stone-800 rounded-full overflow-hidden">
+          <div class="h-full bg-amber-500 w-2/3"></div>
+        </div>
+      </div>
+
+      <!-- Dark Roast -->
+      <div class="bg-[#14100d] border border-[#2b2019] rounded-2xl p-7 relative">
+        <div class="inline-block px-3 py-1 bg-amber-600/10 text-amber-500 border border-amber-600/20 rounded-full text-xs font-semibold mb-4">Dark Roast • 224°C</div>
+        <h3 class="word-reveal font-serif text-2xl font-bold text-white mb-2">Black Volcanic Crema</h3>
+        <p class="word-reveal text-stone-400 text-xs leading-relaxed mb-4">Intense smoky dark chocolate, molasses, and bold, lingering syrupy crema. Designed for unapologetic espresso lovers.</p>
+        <div class="h-2 w-full bg-stone-800 rounded-full overflow-hidden">
+          <div class="h-full bg-amber-600 w-full"></div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- TABLE RESERVATION & TASTING LOUNGE -->
+  <section id="reserve" class="py-24 px-6 max-w-7xl mx-auto">
+    <div class="bg-gradient-to-br from-[#181310] to-[#100d0a] border border-[#2d221b] rounded-3xl p-8 md:p-14 relative overflow-hidden">
+      <div class="absolute top-0 right-0 w-96 h-96 bg-amber-600/10 blur-[100px] pointer-events-none rounded-full"></div>
+
+      <div class="grid lg:grid-cols-2 gap-12 items-center relative z-10">
+        <div>
+          <span class="text-xs font-semibold tracking-widest uppercase text-amber-500">Private Reserve</span>
+          <h2 class="font-serif text-3xl md:text-5xl font-bold text-white mt-2 leading-tight">
+            Reserve Your Espresso Tasting Lounge
+          </h2>
+          <p class="text-stone-300 text-sm md:text-base mt-4 leading-relaxed">
+            Join our head barista for a 45-minute sensory journey. Taste 3 single-origin espresso pulls paired with artisanal chocolate truffles.
+          </p>
+
+          <div class="space-y-4 mt-8 text-sm text-stone-300">
+            <div class="flex items-center gap-3">
+              <i data-lucide="map-pin" class="w-5 h-5 text-amber-500 shrink-0"></i>
+              <span>Near Kandy Lake, Kandy, Sri Lanka</span>
+            </div>
+            <div class="flex items-center gap-3">
+              <i data-lucide="clock" class="w-5 h-5 text-amber-500 shrink-0"></i>
+              <span>Monday – Sunday: 07:00 AM – 10:00 PM</span>
+            </div>
+            <div class="flex items-center gap-3">
+              <i data-lucide="phone" class="w-5 h-5 text-amber-500 shrink-0"></i>
+              <span>+1 (800) 246-BEAN / bookings@auraandbean.com</span>
+            </div>
+          </div>
+        </div>
+
+        <!-- Reservation Form -->
+        <div class="bg-[#120e0c] border border-[#2a1f18] p-6 md:p-8 rounded-2xl shadow-xl">
+          <div id="reservation-success" class="hidden text-center py-12 space-y-4">
+            <div class="w-16 h-16 rounded-full bg-amber-500/20 border border-amber-500 text-amber-400 mx-auto flex items-center justify-center">
+              <i data-lucide="check" class="w-8 h-8"></i>
+            </div>
+            <h3 class="font-serif text-2xl font-bold text-white">Table Reserved!</h3>
+            <p id="reservation-confirm-text" class="text-stone-300 text-sm max-w-sm mx-auto">
+              Your tasting table is reserved. A calendar invite has been sent.
+            </p>
+            <button onclick="resetReservation()" class="text-xs text-amber-400 hover:underline pt-2">
+              Book another session
+            </button>
+          </div>
+
+          <form id="reservation-form" onsubmit="handleReservation(event)" class="space-y-4">
+            <h3 class="font-serif text-xl font-bold text-white mb-2">Book Tasting Session</h3>
+            <div>
+              <label class="block text-xs uppercase tracking-wider text-stone-400 mb-1">Your Full Name</label>
+              <input 
+                id="res-name"
+                type="text" 
+                required
+                placeholder="e.g. Liam Sterling"
+                class="w-full bg-[#1b1511] border border-[#33251c] rounded-xl px-4 py-2.5 text-sm text-white focus:outline-none focus:border-amber-500 transition-colors"
+              />
+            </div>
+
+            <div class="grid grid-cols-2 gap-4">
+              <div>
+                <label class="block text-xs uppercase tracking-wider text-stone-400 mb-1">Party Size</label>
+                <select id="res-guests" class="w-full bg-[#1b1511] border border-[#33251c] rounded-xl px-3 py-2.5 text-sm text-white focus:outline-none focus:border-amber-500">
+                  <option>1 Person</option>
+                  <option selected>2 Guests</option>
+                  <option>3 - 4 Guests</option>
+                  <option>VIP Tasting (5+)</option>
+                </select>
+              </div>
+
+              <div>
+                <label class="block text-xs uppercase tracking-wider text-stone-400 mb-1">Time</label>
+                <select id="res-time" class="w-full bg-[#1b1511] border border-[#33251c] rounded-xl px-3 py-2.5 text-sm text-white focus:outline-none focus:border-amber-500">
+                  <option>09:00 AM (Morning Brew)</option>
+                  <option>13:00 PM (Afternoon Flight)</option>
+                  <option selected>17:00 PM (Golden Hour)</option>
+                  <option>19:00 PM (Evening Lounge)</option>
+                </select>
+              </div>
+            </div>
+
+            <div>
+              <label class="block text-xs uppercase tracking-wider text-stone-400 mb-1">Roast & Sensory Preferences</label>
+              <textarea 
+                rows="2"
+                placeholder="e.g. Prefer floral Ethiopian notes, paired with oat milk..."
+                class="w-full bg-[#1b1511] border border-[#33251c] rounded-xl px-4 py-2 text-sm text-white focus:outline-none focus:border-amber-500"
+              ></textarea>
+            </div>
+
+            <button 
+              type="submit"
+              class="w-full py-3.5 rounded-xl bg-gradient-to-r from-amber-600 to-amber-700 hover:from-amber-500 hover:to-amber-600 text-stone-950 font-bold text-xs uppercase tracking-wider transition-all shadow-lg shadow-amber-950/40"
+            >
+              Confirm Lounge Reservation
+            </button>
+          </form>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- FOOTER -->
+  <footer class="border-t border-[#201813] bg-[#090706] py-14 px-6">
+    <div class="max-w-7xl mx-auto grid md:grid-cols-4 gap-8 text-sm">
+      <div class="space-y-3 md:col-span-1">
+        <div class="flex items-center gap-2">
+          <div class="w-8 h-8 rounded-full bg-amber-600 flex items-center justify-center text-white">
+            <i data-lucide="coffee" class="w-4 h-4"></i>
+          </div>
+          <span class="font-serif text-xl font-bold text-white">CEYLON BREW HOUSE</span>
+        </div>
+        <p class="text-stone-400 text-xs leading-relaxed">
+          Crafting transcendent coffee rituals since 2018. Honoring the bean, the farmer, and the pour.
+        </p>
+      </div>
+
+      <div>
+        <h4 class="font-semibold text-white mb-3 text-xs tracking-wider uppercase text-amber-400">Discover</h4>
+        <ul class="space-y-2 text-stone-400 text-xs">
+          <li><a href="#menu" class="hover:text-white">Our Signature Blends</a></li>
+          <li><a href="#story" class="hover:text-white">The Extraction Process</a></li>
+          <li><a href="#reserve" class="hover:text-white">Barista Masterclasses</a></li>
+          <li><a href="#" class="hover:text-white">Wholesale Beans</a></li>
+        </ul>
+      </div>
+
+      <div>
+        <h4 class="font-semibold text-white mb-3 text-xs tracking-wider uppercase text-amber-400">Hours</h4>
+        <div class="text-stone-400 text-xs space-y-1">
+          <p class="flex justify-between"><span>Mon - Fri:</span> <span class="text-stone-200">6:30am - 9:00pm</span></p>
+          <p class="flex justify-between"><span>Saturday:</span> <span class="text-stone-200">7:00am - 10:00pm</span></p>
+          <p class="flex justify-between"><span>Sunday:</span> <span class="text-stone-200">8:00am - 8:00pm</span></p>
+        </div>
+      </div>
+
+      <div>
+        <h4 class="font-semibold text-white mb-3 text-xs tracking-wider uppercase text-amber-400">Newsletter</h4>
+        <p class="text-stone-400 text-xs mb-3">Subscribe for invitations to private cupping sessions and limited bean drops.</p>
+        <div class="flex gap-2">
+          <input 
+            type="email" 
+            placeholder="your@email.com" 
+            class="bg-[#16110e] border border-[#33241b] rounded-lg px-3 py-1.5 text-xs text-white flex-1 focus:outline-none focus:border-amber-500"
+          />
+          <button class="bg-amber-600 hover:bg-amber-500 text-stone-950 font-bold px-3 py-1.5 rounded-lg text-xs">
+            Join
+          </button>
+        </div>
+      </div>
+    </div>
+
+    <div class="max-w-7xl mx-auto border-t border-[#1d1611] mt-10 pt-6 flex flex-col md:flex-row items-center justify-between text-[11px] text-stone-500 gap-4">
+      <p>© 2026 CEYLON BREW HOUSE Artisanal Roasters. All rights reserved.</p>
+      <div class="flex gap-6">
+        <a href="#" class="hover:text-stone-300">Privacy Policy</a>
+        <a href="#" class="hover:text-stone-300">Terms of Service</a>
+        <a href="#" class="hover:text-stone-300">Sitemap</a>
+      </div>
+    </div>
+  </footer>
+
+  <!-- CUSTOMIZATION MODAL -->
+  <div id="item-modal" class="hidden fixed inset-0 z-50 flex items-center justify-center p-4 bg-black/80 backdrop-blur-sm">
+    <div class="bg-[#15110e] border border-[#38291f] rounded-2xl max-w-md w-full overflow-hidden shadow-2xl relative animate-modal">
+      <button 
+        onclick="closeModal()"
+        class="absolute top-4 right-4 z-10 w-8 h-8 rounded-full bg-black/60 text-stone-300 hover:text-white flex items-center justify-center hover:bg-black"
+      >
+        <i data-lucide="x" class="w-4 h-4"></i>
+      </button>
+
+      <div class="h-48 relative overflow-hidden">
+        <img id="modal-img" src="" alt="Coffee" class="w-full h-full object-cover">
+        <div class="absolute inset-0 bg-gradient-to-t from-[#15110e] via-transparent to-transparent"></div>
+      </div>
+
+      <div class="p-6 space-y-4">
+        <div class="flex justify-between items-start">
+          <div>
+            <h3 id="modal-title" class="font-serif text-xl font-bold text-white">Item Name</h3>
+            <p id="modal-desc" class="text-xs text-stone-400 mt-1">Item Description</p>
+          </div>
+          <span id="modal-price" class="font-serif text-xl font-bold text-amber-400">LKR 0</span>
+        </div>
+
+        <div>
+          <label class="block text-xs uppercase tracking-wider text-amber-400 font-semibold mb-2">Choice of Milk</label>
+          <div class="grid grid-cols-3 gap-2 text-xs" id="modal-milk-options">
+            <button onclick="selectMilk(this, 'Whole Milk')" class="milk-opt py-2 px-2 rounded-lg border text-center transition-all border-amber-500 bg-amber-600/20 text-white font-semibold">Whole Milk</button>
+            <button onclick="selectMilk(this, 'Oat Milk (+LKR 150)')" class="milk-opt py-2 px-2 rounded-lg border text-center transition-all border-[#2d2119] text-stone-400 hover:border-stone-600">Oat Milk (+LKR 150)</button>
+            <button onclick="selectMilk(this, 'Almond Milk')" class="milk-opt py-2 px-2 rounded-lg border text-center transition-all border-[#2d2119] text-stone-400 hover:border-stone-600">Almond Milk</button>
+          </div>
+        </div>
+
+        <div>
+          <label class="block text-xs uppercase tracking-wider text-amber-400 font-semibold mb-2">Sweetness Level</label>
+          <div class="grid grid-cols-4 gap-2 text-xs" id="modal-sugar-options">
+            <button onclick="selectSugar(this, 'Unsweetened')" class="sugar-opt py-2 px-1 rounded-lg border text-center transition-all border-[#2d2119] text-stone-400 hover:border-stone-600">Unsweetened</button>
+            <button onclick="selectSugar(this, 'Less Sugar')" class="sugar-opt py-2 px-1 rounded-lg border text-center transition-all border-[#2d2119] text-stone-400 hover:border-stone-600">Less</button>
+            <button onclick="selectSugar(this, 'Normal')" class="sugar-opt py-2 px-1 rounded-lg border text-center transition-all border-amber-500 bg-amber-600/20 text-white font-semibold">Normal</button>
+            <button onclick="selectSugar(this, 'Extra Sweet')" class="sugar-opt py-2 px-1 rounded-lg border text-center transition-all border-[#2d2119] text-stone-400 hover:border-stone-600">Extra</button>
+          </div>
+        </div>
+
+        <button 
+          id="modal-add-btn"
+          onclick="confirmAddToCart()"
+          class="w-full py-3.5 rounded-xl bg-gradient-to-r from-amber-500 to-amber-600 hover:from-amber-400 hover:to-amber-500 text-stone-950 font-bold text-xs uppercase tracking-wider transition-all shadow-lg shadow-amber-950/50 mt-2 flex items-center justify-center gap-2"
+        >
+          <i data-lucide="shopping-bag" class="w-4 h-4"></i>
+          <span id="modal-btn-label">Add to Order</span>
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <!-- SHOPPING CART DRAWER -->
+  <div id="cart-drawer" class="hidden fixed inset-0 z-50 overflow-hidden bg-black/60 backdrop-blur-sm">
+    <div class="absolute inset-y-0 right-0 max-w-full flex pl-10">
+      <div class="w-screen max-w-md bg-[#130f0c] border-l border-[#2e231b] p-6 flex flex-col justify-between shadow-2xl">
+        <div>
+          <div class="flex items-center justify-between pb-4 border-b border-[#261d17]">
+            <div class="flex items-center gap-2">
+              <i data-lucide="shopping-bag" class="w-5 h-5 text-amber-400"></i>
+              <h2 class="font-serif text-lg font-bold text-white">Your Coffee Basket</h2>
+            </div>
+            <button onclick="closeCart()" class="p-1 rounded-full text-stone-400 hover:text-white">
+              <i data-lucide="x" class="w-5 h-5"></i>
+            </button>
+          </div>
+
+          <div id="cart-items" class="py-4 space-y-4 max-h-[60vh] overflow-y-auto pr-1">
+            <!-- Items injected by JS -->
+          </div>
+        </div>
+
+        <div id="cart-footer" class="pt-4 border-t border-[#261d17] space-y-3">
+          <div class="space-y-1.5 text-xs text-stone-400">
+            <div class="flex justify-between">
+              <span>Subtotal</span>
+              <span id="cart-subtotal" class="text-stone-200 font-medium">LKR 0</span>
+            </div>
+            <div class="flex justify-between">
+              <span>Roaster Tax (8%)</span>
+              <span id="cart-tax" class="text-stone-200 font-medium">LKR 0</span>
+            </div>
+            <div class="flex justify-between text-sm font-bold text-white pt-2 border-t border-[#261d17]">
+              <span>Estimated Total</span>
+              <span id="cart-total" class="text-amber-400">LKR 0</span>
+            </div>
+          </div>
+
+          <div id="checkout-notification" class="hidden p-3 bg-amber-500/20 border border-amber-500 rounded-xl text-center text-amber-300 text-xs font-bold animate-pulse">
+            ☕ Order placed! Preparing your pour right now...
+          </div>
+
+          <button 
+            id="checkout-btn"
+            onclick="checkout()"
+            class="w-full py-3.5 rounded-xl bg-gradient-to-r from-amber-500 to-amber-600 hover:from-amber-400 hover:to-amber-500 text-stone-950 font-bold text-xs uppercase tracking-wider transition-all shadow-lg shadow-amber-950/60"
+          >
+            Instant Barista Checkout
+          </button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- APPLICATION DATA & LOGIC -->
+  <script>
+    const MENU_ITEMS = [
+      // 1. Ceylon Signature Tea
+      {
+        id: 't1',
+        name: 'Ceylon Black Tea',
+        category: 'tea',
+        price: 450,
+        description: 'Authentic single-origin high-grown Ceylon black tea brewed to perfection with rich malty body and amber clarity.',
+        rating: 4.9,
+        roast: 'Medium',
+        notes: ['Pure Ceylon', 'Rich Malt', 'Golden Liquor'],
+        image: 'tea-black.jpg',
+        isPopular: true
+      },
+      {
+        id: 't2',
+        name: 'Ceylon Milk Tea',
+        category: 'tea',
+        price: 550,
+        description: 'Traditional Sri Lankan street-style pulled milk tea made with strong black tea and creamy sweetened milk.',
+        rating: 5.0,
+        roast: 'Medium',
+        notes: ['Frothy Milk', 'Sweetened', 'Comforting'],
+        image: 'tea-milk.jpg',
+        isPopular: true
+      },
+      {
+        id: 't3',
+        name: 'Earl Grey Tea',
+        category: 'tea',
+        price: 600,
+        description: 'Premium Ceylon black tea delicately scented with pure cold-pressed natural bergamot oil.',
+        rating: 4.8,
+        roast: 'Medium',
+        notes: ['Bergamot Citrus', 'Aromatic', 'Floral'],
+        image: 'tea-earlgrey.jpg'
+      },
+      {
+        id: 't4',
+        name: 'Ceylon Green Tea',
+        category: 'tea',
+        price: 500,
+        description: 'Steamed whole leaf green tea harvested from lush high-altitude gardens, crisp with subtle sweet herbal undertones.',
+        rating: 4.8,
+        roast: 'Light',
+        notes: ['Crisp Herb', 'Antioxidant Rich', 'Delicate'],
+        image: 'tea-green.jpg'
+      },
+      {
+        id: 't5',
+        name: 'Cinnamon Spice Tea',
+        category: 'tea',
+        price: 650,
+        description: 'Infused with authentic organic Ceylon Alba cinnamon quills and warm cloves for a naturally fragrant brew.',
+        rating: 4.9,
+        roast: 'Medium',
+        notes: ['Ceylon Alba Cinnamon', 'Warm Spice', 'Fragrant'],
+        image: 'tea-cinnamon.jpg',
+        isPopular: true
+      },
+      {
+        id: 't6',
+        name: 'Iced Ceylon Tea',
+        category: 'tea',
+        price: 700,
+        description: 'Slow-chilled Ceylon black tea served over crystalline ice cubes with a fresh wedge of Sri Lankan lime and mint.',
+        rating: 4.9,
+        roast: 'Light',
+        notes: ['Chilled', 'Fresh Lime', 'Wild Mint'],
+        image: 'tea-iced.jpg'
+      },
+
+      // 2. Specialty Coffee
+      {
+        id: 'c1',
+        name: 'Espresso',
+        category: 'coffee',
+        price: 550,
+        description: 'Rich, concentrated double shot of Kotmale highland Arabica crowned with thick golden crema.',
+        rating: 4.9,
+        roast: 'Dark',
+        notes: ['Intense Cocoa', 'Syrupy Crema', 'Bold Body'],
+        image: 'coffee-espresso.jpg',
+        isPopular: true
+      },
+      {
+        id: 'c2',
+        name: 'Americano',
+        category: 'coffee',
+        price: 650,
+        description: 'Freshly extracted espresso delicately blended with filtered hot mountain spring water for a crisp, clean cup.',
+        rating: 4.8,
+        roast: 'Dark',
+        notes: ['Toasted Nut', 'Dark Chocolate', 'Clean Finish'],
+        image: 'coffee-americano.jpg'
+      },
+      {
+        id: 'c3',
+        name: 'Cappuccino',
+        category: 'coffee',
+        price: 750,
+        description: 'Equal harmony of robust espresso, rich steamed milk, and a luxurious cloud of velvety foam with a cocoa dust.',
+        rating: 5.0,
+        roast: 'Medium',
+        notes: ['Dense Microfoam', 'Cacao Dust', 'Rich Body'],
+        image: 'coffee-cappuccino.jpg',
+        isPopular: true
+      },
+      {
+        id: 'c4',
+        name: 'Café Latte',
+        category: 'coffee',
+        price: 800,
+        description: 'Smooth double espresso combined with silky textured steamed fresh dairy milk and signature heart latte art.',
+        rating: 4.9,
+        roast: 'Medium',
+        notes: ['Heart Latte Art', 'Caramelized Milk', 'Smooth'],
+        image: 'coffee-latte.jpg',
+        isPopular: true
+      },
+      {
+        id: 'c5',
+        name: 'Mocha',
+        category: 'coffee',
+        price: 850,
+        description: 'Melted premium dark artisan chocolate infused with rich espresso and topped with velvety microfoam.',
+        rating: 4.9,
+        roast: 'Medium',
+        notes: ['Dark Chocolate', 'Espresso Blend', 'Indulgent'],
+        image: 'coffee-mocha.jpg'
+      },
+      {
+        id: 'c6',
+        name: 'Iced Coffee',
+        category: 'coffee',
+        price: 850,
+        description: 'Chilled hand-pulled espresso poured over crystal clear ice with cold fresh milk and sweet vanilla notes.',
+        rating: 4.9,
+        roast: 'Medium',
+        notes: ['Slow Chilled', 'Creamy Sweet', 'Refreshing'],
+        image: 'coffee-iced.jpg',
+        isPopular: true
+      },
+
+      // 3. Fresh Drinks
+      {
+        id: 'd1',
+        name: 'Fresh Lime Juice',
+        category: 'drinks',
+        price: 500,
+        description: 'Hand-squeezed Sri Lankan green lime juice lightly sweetened with organic cane syrup and chilled over crushed ice.',
+        rating: 4.9,
+        roast: 'Light',
+        notes: ['Zesty Lime', 'Refreshing', 'Chilled'],
+        image: 'https://images.unsplash.com/photo-1513558161293-cdaf765ed2fd?auto=format&fit=crop&w=600&q=80',
+        isPopular: true
+      },
+      {
+        id: 'd2',
+        name: 'Mango Smoothie',
+        category: 'drinks',
+        price: 750,
+        description: 'Thick, velvety tropical smoothie blended with ripe Karthakolomban mangoes and creamy chilled yogurt.',
+        rating: 5.0,
+        roast: 'Light',
+        notes: ['Ripe Mango', 'Creamy', 'Tropical'],
+        image: 'https://images.unsplash.com/photo-1623065422902-30a2d299bbe4?auto=format&fit=crop&w=600&q=80',
+        isPopular: true
+      },
+      {
+        id: 'd3',
+        name: 'Strawberry Milkshake',
+        category: 'drinks',
+        price: 800,
+        description: 'Nuwara Eliya fresh strawberries spun with rich vanilla bean ice cream and cold fresh milk.',
+        rating: 4.9,
+        roast: 'Light',
+        notes: ['Fresh Strawberry', 'Vanilla Cream', 'Sweet'],
+        image: 'https://images.unsplash.com/photo-1579954115545-a95591f28bfc?auto=format&fit=crop&w=600&q=80'
+      },
+      {
+        id: 'd4',
+        name: 'Iced Lemon Tea',
+        category: 'drinks',
+        price: 650,
+        description: 'Crisp high-grown Ceylon black tea chilled with fresh lemon juice, mint leaves, and golden honey.',
+        rating: 4.8,
+        roast: 'Light',
+        notes: ['Ceylon Tea', 'Fresh Lemon', 'Mint'],
+        image: 'https://images.unsplash.com/photo-1556679343-c7306c1976bc?auto=format&fit=crop&w=600&q=80'
+      },
+      {
+        id: 'd5',
+        name: 'Fresh Orange Juice',
+        category: 'drinks',
+        price: 700,
+        description: '100% pure cold-pressed sun-ripened oranges served fresh with natural pulp and zero added sugar.',
+        rating: 4.9,
+        roast: 'Light',
+        notes: ['100% Pure', 'Vitamin C', 'Citrus'],
+        image: 'https://images.unsplash.com/photo-1613478223719-2ab802602423?auto=format&fit=crop&w=600&q=80'
+      },
+
+      // 4. Sri Lankan Short Eats
+      {
+        id: 's1',
+        name: 'Fish Roll',
+        category: 'shorteats',
+        price: 250,
+        description: 'Crispy golden breadcrumbed pancake roll stuffed with spiced yellowfin tuna, potato, and aromatic curry leaves.',
+        rating: 4.9,
+        roast: 'Medium',
+        notes: ['Crispy Crust', 'Spiced Tuna', 'Curry Leaves'],
+        image: 'short-fishroll.jpg',
+        isPopular: true
+      },
+      {
+        id: 's2',
+        name: 'Vegetable Roti',
+        category: 'shorteats',
+        price: 300,
+        description: 'Traditional Sri Lankan triangular godamba roti filled with tempered carrots, leeks, potatoes, and black pepper.',
+        rating: 4.8,
+        roast: 'Medium',
+        notes: ['Soft Roti', 'Tempered Veg', 'Black Pepper'],
+        image: 'short-vegroti.jpg'
+      },
+      {
+        id: 's3',
+        name: 'Chicken Pastry',
+        category: 'shorteats',
+        price: 400,
+        description: 'Flaky, buttery puff pastry baked golden and filled with slow-cooked devilled Lankan chicken.',
+        rating: 4.9,
+        roast: 'Medium',
+        notes: ['Flaky Pastry', 'Spiced Chicken', 'Freshly Baked'],
+        image: 'short-chickenpastry.jpg',
+        isPopular: true
+      },
+      {
+        id: 's4',
+        name: 'Fish Bun',
+        category: 'shorteats',
+        price: 300,
+        description: 'Soft, pillowy bakery bun filled with savoury Sri Lankan spiced fish and onion sambol.',
+        rating: 4.8,
+        roast: 'Light',
+        notes: ['Soft Bun', 'Savoury Fish', 'Classic Bakery'],
+        image: 'short-fishbun.jpg'
+      },
+      {
+        id: 's5',
+        name: 'Chicken Sandwich',
+        category: 'shorteats',
+        price: 650,
+        description: 'Toasted artisan bread layered with tender herb-roasted chicken, crisp lettuce, tomato, and creamy mayo.',
+        rating: 4.9,
+        roast: 'Light',
+        notes: ['Herb Chicken', 'Crisp Greens', 'Toasted'],
+        image: 'short-chickensandwich.jpg',
+        isPopular: true
+      },
+      {
+        id: 's6',
+        name: 'Cheese Toast',
+        category: 'shorteats',
+        price: 550,
+        description: 'Thick-cut golden toasted bread topped with bubbling melted cheddar, mozzarella, and a hint of cracked pepper.',
+        rating: 4.8,
+        roast: 'Light',
+        notes: ['Melted Cheese', 'Golden Crust', 'Warm'],
+        image: 'short-cheesetoast.jpg'
+      },
+
+      // 5. Desserts & Sweet Treats
+      {
+        id: 'dt1',
+        name: 'Chocolate Brownie',
+        category: 'desserts',
+        price: 550,
+        description: 'Warm, fudgy dark chocolate brownie with a crisp crinkle top and rich Belgian cocoa center.',
+        rating: 4.9,
+        roast: 'Medium',
+        notes: ['Fudgy Center', 'Dark Cocoa', 'Warm'],
+        image: 'https://images.unsplash.com/photo-1606313564200-e75d5e30476c?auto=format&fit=crop&w=600&q=80',
+        isPopular: true
+      },
+      {
+        id: 'dt2',
+        name: 'Chocolate Cake',
+        category: 'desserts',
+        price: 650,
+        description: 'Multi-layered moist chocolate sponge frosted with silky dark chocolate ganache.',
+        rating: 4.9,
+        roast: 'Medium',
+        notes: ['Silky Ganache', 'Moist Sponge', 'Rich Chocolate'],
+        image: 'https://images.unsplash.com/photo-1578985545062-69928b1d9587?auto=format&fit=crop&w=600&q=80',
+        isPopular: true
+      },
+      {
+        id: 'dt3',
+        name: 'Cheesecake',
+        category: 'desserts',
+        price: 850,
+        description: 'Creamy baked New York style cheesecake on a buttery biscuit crust, finished with berry compote.',
+        rating: 5.0,
+        roast: 'Light',
+        notes: ['Velvety Cream', 'Biscuit Crust', 'Berry Glaze'],
+        image: 'https://images.unsplash.com/photo-1533134242443-d4fd215305ad?auto=format&fit=crop&w=600&q=80',
+        isPopular: true
+      },
+      {
+        id: 'dt4',
+        name: 'Chocolate Waffle',
+        category: 'desserts',
+        price: 900,
+        description: 'Golden crisp Belgian waffle drizzled with warm melted chocolate, whipped cream, and roasted nuts.',
+        rating: 4.9,
+        roast: 'Light',
+        notes: ['Crisp Waffle', 'Melted Chocolate', 'Whipped Cream'],
+        image: 'https://images.unsplash.com/photo-1562376552-0d160a2f238d?auto=format&fit=crop&w=600&q=80'
+      },
+      {
+        id: 'dt5',
+        name: 'Vanilla Ice Cream',
+        category: 'desserts',
+        price: 450,
+        description: 'Two generous scoops of artisanal Madagascar vanilla bean ice cream, smooth and creamy.',
+        rating: 4.8,
+        roast: 'Light',
+        notes: ['Madagascar Vanilla', 'Creamy', 'Chilled'],
+        image: 'https://images.unsplash.com/photo-1570197788417-0e82375c9371?auto=format&fit=crop&w=600&q=80'
+      }
+    ];
+
+    let currentCategory = 'tea';
+    let cart = [];
+    let currentItemForModal = null;
+    let selectedMilk = 'Whole Milk';
+    let selectedSugar = 'Normal';
+
+    // Initialize Menu
+    function renderMenu() {
+      const container = document.getElementById('menu-grid');
+      const filtered = currentCategory === 'all' 
+        ? MENU_ITEMS 
+        : MENU_ITEMS.filter(item => item.category === currentCategory);
+
+      container.innerHTML = filtered.map((item, idx) => `
+        <div style="transition-delay: ${idx * 85}ms" class="slide-in-item bg-[#14100d] border border-[#261f1a] rounded-2xl overflow-hidden hover:border-amber-600/40 transition-all duration-300 flex flex-col group hover:-translate-y-1 shadow-lg">
+          <div class="relative h-48 overflow-hidden bg-stone-900">
+            <img src="${item.image}" alt="${item.name}" class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500 brightness-90">
+            ${item.isPopular ? `
+              <span class="absolute top-3 left-3 bg-amber-500 text-stone-950 font-bold text-[10px] uppercase tracking-wider px-2.5 py-1 rounded-full shadow-md">
+                Chef's Choice
+              </span>
+            ` : ''}
+            <div class="absolute top-3 right-3 bg-black/60 backdrop-blur-md px-2 py-0.5 rounded-full text-[11px] font-semibold text-amber-300 flex items-center gap-1">
+              <i data-lucide="star" class="w-3 h-3 fill-amber-400 text-amber-400"></i>
+              <span>${item.rating}</span>
+            </div>
+          </div>
+
+          <div class="p-5 flex-1 flex flex-col justify-between">
+            <div>
+              <div class="text-reveal-wrap mb-1">
+                <div class="text-reveal-inner text-reveal-delay-1 flex items-start justify-between gap-2">
+                  <h3 class="font-serif text-lg font-bold text-white group-hover:text-amber-300 transition-colors">
+                    ${item.name}
+                  </h3>
+                  <span class="font-serif text-base font-bold text-amber-400 shrink-0">
+                    LKR ${item.price.toLocaleString()}
+                  </span>
+                </div>
+              </div>
+
+              <div class="text-reveal-wrap mb-3">
+                <p class="text-reveal-inner text-reveal-delay-2 text-xs text-stone-400 line-clamp-2 leading-relaxed">
+                  ${item.description}
+                </p>
+              </div>
+
+              <div class="text-reveal-wrap mb-4">
+                <div class="text-reveal-inner text-reveal-delay-3 flex flex-wrap gap-1.5">
+                  ${item.notes.map(note => `
+                    <span class="text-[10px] bg-[#1e1713] text-stone-300 px-2 py-0.5 rounded border border-[#33241b]">
+                      ${note}
+                    </span>
+                  `).join('')}
+                </div>
+              </div>
+            </div>
+
+            <button 
+              onclick="openModalById('${item.id}')"
+              class="w-full py-2.5 rounded-xl bg-[#1d1612] hover:bg-amber-600 border border-[#38281e] hover:border-amber-500 text-stone-200 hover:text-white text-xs font-semibold uppercase tracking-wider transition-all flex items-center justify-center gap-2"
+            >
+              <i data-lucide="plus" class="w-3.5 h-3.5"></i>
+              <span>Customize & Add</span>
+            </button>
+          </div>
+        </div>
+      `).join('');
+
+      lucide.createIcons();
+
+      // Observe newly rendered menu cards for Slide In Reveal
+      const menuObserver = new IntersectionObserver((entries) => {
+        entries.forEach(entry => {
+          if (entry.isIntersecting) {
+            entry.target.classList.add('is-visible');
+            menuObserver.unobserve(entry.target);
+          }
+        });
+      }, { threshold: 0.08 });
+
+      container.querySelectorAll('.slide-in-item').forEach(el => menuObserver.observe(el));
+    }
+
+    function filterCategory(cat) {
+      currentCategory = cat;
+      document.querySelectorAll('#category-tabs .cat-btn').forEach(btn => {
+        if (btn.getAttribute('data-category') === cat) {
+          btn.className = 'cat-btn px-4 py-2 rounded-full text-xs font-medium bg-gradient-to-r from-amber-600 to-amber-700 text-white shadow-md';
+        } else {
+          btn.className = 'cat-btn px-4 py-2 rounded-full text-xs font-medium text-stone-400 hover:text-white';
+        }
+      });
+      renderMenu();
+    }
+
+    // Modal Handling
+    function openModalById(id) {
+      const item = MENU_ITEMS.find(i => i.id === id);
+      if (!item) return;
+      currentItemForModal = item;
+      selectedMilk = 'Whole Milk';
+      selectedSugar = 'Normal';
+
+      document.getElementById('modal-img').src = item.image;
+      document.getElementById('modal-title').textContent = item.name;
+      document.getElementById('modal-desc').textContent = item.description;
+      document.getElementById('modal-price').textContent = `LKR ${item.price.toLocaleString()}`;
+      document.getElementById('modal-btn-label').textContent = `Add to Order • LKR ${item.price.toLocaleString()}`;
+
+      // Reset milk and sugar UI buttons
+      document.querySelectorAll('#modal-milk-options .milk-opt').forEach((btn, idx) => {
+        btn.className = idx === 0 
+          ? 'milk-opt py-2 px-2 rounded-lg border text-center transition-all border-amber-500 bg-amber-600/20 text-white font-semibold'
+          : 'milk-opt py-2 px-2 rounded-lg border text-center transition-all border-[#2d2119] text-stone-400 hover:border-stone-600';
+      });
+      document.querySelectorAll('#modal-sugar-options .sugar-opt').forEach((btn) => {
+        btn.className = btn.textContent.trim() === 'Normal'
+          ? 'sugar-opt py-2 px-1 rounded-lg border text-center transition-all border-amber-500 bg-amber-600/20 text-white font-semibold'
+          : 'sugar-opt py-2 px-1 rounded-lg border text-center transition-all border-[#2d2119] text-stone-400 hover:border-stone-600';
+      });
+
+      document.getElementById('item-modal').classList.remove('hidden');
+      lucide.createIcons();
+
+      // Observe newly rendered menu cards for Slide In Reveal
+      const menuObserver = new IntersectionObserver((entries) => {
+        entries.forEach(entry => {
+          if (entry.isIntersecting) {
+            entry.target.classList.add('is-visible');
+            menuObserver.unobserve(entry.target);
+          }
+        });
+      }, { threshold: 0.08 });
+
+      container.querySelectorAll('.slide-in-item').forEach(el => menuObserver.observe(el));
+    }
+
+    function closeModal() {
+      document.getElementById('item-modal').classList.add('hidden');
+      currentItemForModal = null;
+    }
+
+    function selectMilk(btn, milk) {
+      selectedMilk = milk;
+      document.querySelectorAll('#modal-milk-options .milk-opt').forEach(b => {
+        b.className = 'milk-opt py-2 px-2 rounded-lg border text-center transition-all border-[#2d2119] text-stone-400 hover:border-stone-600';
+      });
+      btn.className = 'milk-opt py-2 px-2 rounded-lg border text-center transition-all border-amber-500 bg-amber-600/20 text-white font-semibold';
+      
+      const extra = milk.includes('150') ? 150 : 0;
+      document.getElementById('modal-btn-label').textContent = `Add to Order • LKR ${(currentItemForModal.price + extra).toLocaleString()}`;
+    }
+
+    function selectSugar(btn, sugar) {
+      selectedSugar = sugar;
+      document.querySelectorAll('#modal-sugar-options .sugar-opt').forEach(b => {
+        b.className = 'sugar-opt py-2 px-1 rounded-lg border text-center transition-all border-[#2d2119] text-stone-400 hover:border-stone-600';
+      });
+      btn.className = 'sugar-opt py-2 px-1 rounded-lg border text-center transition-all border-amber-500 bg-amber-600/20 text-white font-semibold';
+    }
+
+    function confirmAddToCart() {
+      if (!currentItemForModal) return;
+      const extra = selectedMilk.includes('150') ? 150 : 0;
+      const unitPrice = currentItemForModal.price + extra;
+
+      const existing = cart.find(i => i.id === currentItemForModal.id && i.milk === selectedMilk && i.sugar === selectedSugar);
+      if (existing) {
+        existing.quantity += 1;
+      } else {
+        cart.push({
+          ...currentItemForModal,
+          price: unitPrice,
+          milk: selectedMilk,
+          sugar: selectedSugar,
+          quantity: 1
+        });
+      }
+
+      closeModal();
+      updateCartUI();
+      openCart();
+    }
+
+    // Cart Drawer Management
+    function openCart() {
+      updateCartUI();
+      document.getElementById('cart-drawer').classList.remove('hidden');
+    }
+
+    function closeCart() {
+      document.getElementById('cart-drawer').classList.add('hidden');
+    }
+
+    function updateQuantity(index, delta) {
+      cart[index].quantity += delta;
+      if (cart[index].quantity <= 0) {
+        cart.splice(index, 1);
+      }
+      updateCartUI();
+    }
+
+    function updateCartUI() {
+      const totalQty = cart.reduce((sum, item) => sum + item.quantity, 0);
+      const badge = document.getElementById('cart-badge');
+      if (totalQty > 0) {
+        badge.textContent = totalQty;
+        badge.classList.remove('hidden');
+      } else {
+        badge.classList.add('hidden');
+      }
+
+      const container = document.getElementById('cart-items');
+      const footer = document.getElementById('cart-footer');
+
+      if (cart.length === 0) {
+        container.innerHTML = `
+          <div class="text-center py-16 space-y-3">
+            <i data-lucide="coffee" class="w-10 h-10 text-stone-600 mx-auto"></i>
+            <p class="text-stone-400 text-sm">Your coffee basket is currently empty.</p>
+            <button onclick="closeCart()" class="text-amber-400 text-xs font-semibold hover:underline">
+              Explore the artisanal menu
+            </button>
+          </div>
+        `;
+        footer.classList.add('hidden');
+      } else {
+        footer.classList.remove('hidden');
+        container.innerHTML = cart.map((item, idx) => `
+          <div class="flex gap-3 bg-[#1a1410] border border-[#2b1f18] p-3 rounded-xl">
+            <img src="${item.image}" alt="${item.name}" class="w-16 h-16 rounded-lg object-cover">
+            <div class="flex-1">
+              <h4 class="font-serif text-sm font-bold text-white">${item.name}</h4>
+              <p class="text-[11px] text-amber-400/80">${item.milk} • ${item.sugar}</p>
+              <div class="flex items-center justify-between mt-2">
+                <span class="text-xs font-bold text-stone-200">
+                  LKR ${(item.price * item.quantity).toLocaleString()}
+                </span>
+                <div class="flex items-center gap-2 bg-[#251b14] border border-[#3b2b20] rounded-lg px-2 py-0.5">
+                  <button onclick="updateQuantity(${idx}, -1)" class="text-stone-400 hover:text-white">
+                    <i data-lucide="minus" class="w-3 h-3"></i>
+                  </button>
+                  <span class="text-xs font-bold px-1 text-white">${item.quantity}</span>
+                  <button onclick="updateQuantity(${idx}, 1)" class="text-stone-400 hover:text-white">
+                    <i data-lucide="plus" class="w-3 h-3"></i>
+                  </button>
+                </div>
+              </div>
+            </div>
+          </div>
+        `).join('');
+
+        const subtotal = cart.reduce((sum, item) => sum + item.price * item.quantity, 0);
+        const tax = subtotal * 0.08;
+        const total = subtotal + tax;
+
+        document.getElementById('cart-subtotal').textContent = `LKR ${Math.round(subtotal).toLocaleString()}`;
+        document.getElementById('cart-tax').textContent = `LKR ${Math.round(tax).toLocaleString()}`;
+        document.getElementById('cart-total').textContent = `LKR ${Math.round(total).toLocaleString()}`;
+        document.getElementById('checkout-btn').textContent = `Instant Barista Checkout (LKR ${Math.round(total).toLocaleString()})`;
+      }
+
+      lucide.createIcons();
+
+      // Observe newly rendered menu cards for Slide In Reveal
+      const menuObserver = new IntersectionObserver((entries) => {
+        entries.forEach(entry => {
+          if (entry.isIntersecting) {
+            entry.target.classList.add('is-visible');
+            menuObserver.unobserve(entry.target);
+          }
+        });
+      }, { threshold: 0.08 });
+
+      container.querySelectorAll('.slide-in-item').forEach(el => menuObserver.observe(el));
+    }
+
+    function checkout() {
+      if (cart.length === 0) return;
+      const notif = document.getElementById('checkout-notification');
+      const btn = document.getElementById('checkout-btn');
+      notif.classList.remove('hidden');
+      btn.classList.add('hidden');
+
+      setTimeout(() => {
+        cart = [];
+        updateCartUI();
+        notif.classList.add('hidden');
+        btn.classList.remove('hidden');
+        closeCart();
+      }, 2600);
+    }
+
+    // Reservation Handling
+    function handleReservation(e) {
+      e.preventDefault();
+      const name = document.getElementById('res-name').value;
+      const guests = document.getElementById('res-guests').value;
+      const time = document.getElementById('res-time').value;
+
+      document.getElementById('reservation-form').classList.add('hidden');
+      const confirmBox = document.getElementById('reservation-success');
+      confirmBox.classList.remove('hidden');
+      document.getElementById('reservation-confirm-text').textContent = `Thank you, ${name}! Your table for ${guests} at ${time} is confirmed.`;
+      lucide.createIcons();
+
+      // Observe newly rendered menu cards for Slide In Reveal
+      const menuObserver = new IntersectionObserver((entries) => {
+        entries.forEach(entry => {
+          if (entry.isIntersecting) {
+            entry.target.classList.add('is-visible');
+            menuObserver.unobserve(entry.target);
+          }
+        });
+      }, { threshold: 0.08 });
+
+      container.querySelectorAll('.slide-in-item').forEach(el => menuObserver.observe(el));
+    }
+
+    function resetReservation() {
+      document.getElementById('reservation-form').reset();
+      document.getElementById('reservation-form').classList.remove('hidden');
+      document.getElementById('reservation-success').classList.add('hidden');
+    }
+
+    // Initial load
+    window.addEventListener('DOMContentLoaded', () => {
+      renderMenu();
+      lucide.createIcons();
+
+      // Scroll Reveal Observer
+      const revealObserver = new IntersectionObserver((entries) => {
+        entries.forEach(entry => {
+          if (entry.isIntersecting) {
+            entry.target.classList.add('is-visible');
+            revealObserver.unobserve(entry.target);
+          }
+        });
+      }, { threshold: 0.12 });
+
+      document.querySelectorAll('.reveal-item').forEach(el => revealObserver.observe(el));
+
+      // Word by Word Reveal Setup
+      document.querySelectorAll('.word-reveal').forEach(el => {
+        const words = el.textContent.trim().split(/\s+/);
+        el.innerHTML = words.map((word, idx) =>
+          `<span class="word-reveal-word" style="transition-delay: ${idx * 45}ms">${word}</span>`
+        ).join(' ');
+        revealObserver.observe(el);
+      });
+
+      // Smooth Parallax Scrolling
+      const prefersReducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+      if (!prefersReducedMotion) {
+        const heroParallax = document.getElementById('hero-parallax');
+        const parallaxCards = document.querySelectorAll('.parallax-card');
+        let ticking = false;
+
+        window.addEventListener('scroll', () => {
+          if (!ticking) {
+            window.requestAnimationFrame(() => {
+              const scrollY = window.scrollY;
+              if (heroParallax && scrollY < window.innerHeight * 1.2) {
+                heroParallax.style.transform = `translate3d(0, ${scrollY * 0.35}px, 0)`;
+              }
+              parallaxCards.forEach(card => {
+                if (card.classList.contains('is-visible')) {
+                  const rect = card.getBoundingClientRect();
+                  const centerOffset = rect.top - window.innerHeight / 2;
+                  const speed = parseFloat(card.getAttribute('data-speed') || '0.05');
+                  card.style.transform = `translate3d(0, ${centerOffset * speed}px, 0)`;
+                }
+              });
+              ticking = false;
+            });
+            ticking = true;
+          }
+        }, { passive: true });
+      }
+    });
+  </script>
+</body>
+</html>

@@ -1,0 +1,391 @@
+<!doctype html>
+<html lang="en" class="scroll-smooth">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <link rel="icon" type="image/svg+xml" href="favicon.svg" />
+  <title>Gift Packs | CEYLON BREW HOUSE</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400..900;1,400..900&family=Plus+Jakarta+Sans:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script src="https://unpkg.com/lucide@latest"></script>
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          fontFamily: {
+            serif: ['"Playfair Display"', 'Georgia', 'serif'],
+            sans: ['"Plus Jakarta Sans"', 'Inter', 'sans-serif'],
+          }
+        }
+      }
+    }
+  </script>
+  <style>
+    body {
+      background-color: #0b0908;
+      color: #f3ede7;
+      overflow-x: hidden;
+    }
+    ::-webkit-scrollbar { width: 8px; }
+    ::-webkit-scrollbar-track { background: #0b0908; }
+    ::-webkit-scrollbar-thumb { background: #2e2621; border-radius: 4px; }
+    ::-webkit-scrollbar-thumb:hover { background: #b17d5e; }
+    @keyframes fadeUp {
+      from { opacity: 0; transform: translateY(24px); filter: blur(6px); }
+      to { opacity: 1; transform: translateY(0); filter: blur(0px); }
+    }
+    @keyframes shimmerGold {
+      0% { background-position: 0% 50%; }
+      50% { background-position: 100% 50%; }
+      100% { background-position: 0% 50%; }
+    }
+    .animate-fade-up {
+      opacity: 0;
+      animation: fadeUp 0.85s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+    }
+    .delay-1 { animation-delay: 0.1s; }
+    .delay-2 { animation-delay: 0.3s; }
+    .delay-3 { animation-delay: 0.55s; }
+    .shimmer-gold {
+      background-size: 200% auto;
+      animation: shimmerGold 4s ease-in-out infinite;
+    }
+    /* Corporate section reveal */
+    .corp-reveal {
+      opacity: 0;
+      transform: translateY(28px);
+      filter: blur(5px);
+      transition: opacity 0.75s cubic-bezier(0.16,1,0.3,1),
+                  transform 0.75s cubic-bezier(0.16,1,0.3,1),
+                  filter 0.75s cubic-bezier(0.16,1,0.3,1);
+    }
+    .corp-reveal.is-visible {
+      opacity: 1;
+      transform: translateY(0);
+      filter: blur(0);
+    }
+    .corp-reveal-delay-1 { transition-delay: 0.1s; }
+    .corp-reveal-delay-2 { transition-delay: 0.28s; }
+    .corp-reveal-delay-3 { transition-delay: 0.46s; }
+    .corp-reveal-delay-4 { transition-delay: 0.68s; }
+    /* Looping amber glow pulse on button */
+    @keyframes amberGlowPulse {
+      0%   { box-shadow: 0 0 0px 0px rgba(245,158,11,0); transform: scale(1); }
+      40%  { box-shadow: 0 0 22px 8px rgba(245,158,11,0.55); transform: scale(1.045); }
+      60%  { box-shadow: 0 0 22px 8px rgba(245,158,11,0.55); transform: scale(1.045); }
+      100% { box-shadow: 0 0 0px 0px rgba(245,158,11,0); transform: scale(1); }
+    }
+    .btn-glow-loop {
+      animation: amberGlowPulse 2.6s ease-in-out infinite;
+    }
+    @media (prefers-reduced-motion: reduce) {
+      .corp-reveal { opacity: 1; transform: none; filter: none; transition: none; }
+      .btn-glow-loop { animation: none; }
+    }
+  </style>
+</head>
+<body class="selection:bg-amber-700 selection:text-white">
+
+  <!-- TOP ANNOUNCEMENT BAR -->
+  <div class="bg-[#181310] border-b border-[#2b211a] py-2 px-4 text-xs tracking-wider text-amber-200/90 text-center flex items-center justify-center gap-2">
+    <i data-lucide="gift" class="w-3.5 h-3.5 text-amber-400 animate-pulse"></i>
+    <span>Handcrafted Ceylon Tea & Coffee Gift Hampers — Islandwide Delivery Available</span>
+    <a href="#packs" class="hidden md:inline-block bg-amber-500/20 hover:bg-amber-500/35 text-amber-300 px-2.5 py-0.5 rounded-full text-[10px] font-semibold border border-amber-500/30 transition-all">EXPLORE GIFTS</a>
+  </div>
+
+  <!-- NAVIGATION BAR -->
+  <nav class="sticky top-0 z-40 border-b border-[#261f1a] py-4 bg-[#0d0b09]/95 backdrop-blur-md">
+    <div class="max-w-7xl mx-auto px-6 flex items-center justify-between">
+      <a href="index.html" class="flex items-center gap-3">
+        <div class="w-10 h-10 rounded-full bg-gradient-to-br from-amber-500 to-amber-800 flex items-center justify-center text-white shadow-lg shadow-amber-900/40">
+          <i data-lucide="coffee" class="w-5 h-5"></i>
+        </div>
+        <div>
+          <span class="font-serif text-2xl font-bold tracking-wider text-white">CEYLON BREW HOUSE</span>
+          <p class="text-[10px] uppercase tracking-widest text-amber-400/80 -mt-1 font-semibold">Specialty Sri Lankan Tea and Coffee Café</p>
+        </div>
+      </a>
+
+      <div class="hidden md:flex items-center gap-6 lg:gap-7 text-sm font-medium text-stone-300">
+        <a href="index.html#hero" class="hover:text-amber-400 transition-colors">Home</a>
+        <a href="index.html#story" class="hover:text-amber-400 transition-colors">About / Our Story</a>
+        <a href="index.html#menu" class="hover:text-amber-400 transition-colors">Menu</a>
+        <a href="gift-packs.html" class="text-amber-400 font-semibold">Gift Packs</a>
+        <a href="index.html#menu" class="hover:text-amber-400 transition-colors">Gallery</a>
+        <a href="index.html#reserve" class="hover:text-amber-400 transition-colors">Contact & Reservations</a>
+      </div>
+
+      <div class="flex items-center gap-4">
+        <button 
+          onclick="openCart()"
+          class="relative p-2.5 rounded-full bg-[#1b1612] hover:bg-[#251e18] border border-[#382b22] text-amber-300 transition-all hover:scale-105 active:scale-95"
+          aria-label="Shopping Cart"
+        >
+          <i data-lucide="shopping-bag" class="w-5 h-5"></i>
+          <span id="cart-badge" class="hidden absolute -top-1 -right-1 bg-gradient-to-r from-amber-500 to-amber-600 text-stone-950 text-xs font-black w-5 h-5 rounded-full flex items-center justify-center shadow-md">
+            0
+          </span>
+        </button>
+        <a 
+          href="index.html#reserve"
+          class="hidden sm:inline-flex items-center gap-2 px-5 py-2.5 rounded-full bg-gradient-to-r from-amber-600 to-amber-700 hover:from-amber-500 hover:to-amber-600 text-white text-xs font-semibold uppercase tracking-wider transition-all shadow-lg shadow-amber-950/60"
+        >
+          Book Lounge
+        </a>
+      </div>
+    </div>
+  </nav>
+
+  <!-- GIFT PACKS HERO -->
+  <section class="relative py-24 px-6 border-b border-[#221a15] overflow-hidden">
+    <div class="absolute inset-0 bg-[radial-gradient(ellipse_at_top_right,_var(--tw-gradient-stops))] from-amber-900/20 via-[#0b0908] to-[#0b0908] pointer-events-none"></div>
+    <div class="max-w-5xl mx-auto text-center space-y-5 relative z-10">
+      <div class="animate-fade-up delay-1 inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-amber-900/30 border border-amber-500/30 text-amber-300 text-xs tracking-widest uppercase font-semibold">
+        <i data-lucide="gift" class="w-3.5 h-3.5 text-amber-400 animate-bounce"></i>
+        <span>Curated Luxury Hampers</span>
+      </div>
+      <h1 class="animate-fade-up delay-2 font-serif text-4xl md:text-6xl font-bold text-white leading-tight">
+        Share the <span class="shimmer-gold bg-gradient-to-r from-amber-200 via-amber-400 to-amber-200 bg-clip-text text-transparent italic">Art of Ceylon</span>
+      </h1>
+      <p class="animate-fade-up delay-3 text-stone-300 text-sm md:text-base max-w-2xl mx-auto leading-relaxed">
+        Thoughtfully packaged in eco-friendly wooden & matte-black keepsake boxes, filled with single-estate Ceylon teas, Kotmale highland roasted coffee, and pure Kithul treats.
+      </p>
+    </div>
+  </section>
+
+  <!-- GIFT PACKS GRID -->
+  <section id="packs" class="py-20 px-6 max-w-7xl mx-auto">
+    <div id="packs-grid" class="grid md:grid-cols-2 lg:grid-cols-3 gap-8">
+      <!-- Injected by JS -->
+    </div>
+  </section>
+
+  <!-- CORPORATE & CUSTOM GIFTING -->
+  <section class="py-16 px-6 max-w-7xl mx-auto">
+    <div class="bg-gradient-to-br from-[#181310] to-[#100d0a] border border-[#2d221b] rounded-3xl p-8 md:p-12 flex flex-col md:flex-row items-center justify-between gap-8">
+      <div class="space-y-2 max-w-xl">
+        <span class="corp-reveal corp-reveal-delay-1 inline-block text-xs font-semibold tracking-widest uppercase text-amber-500">Corporate & Weddings</span>
+        <h2 class="corp-reveal corp-reveal-delay-2 font-serif text-2xl md:text-4xl font-bold text-white">Need Custom Branded Gift Boxes?</h2>
+        <p class="corp-reveal corp-reveal-delay-3 text-stone-400 text-sm leading-relaxed">
+          We craft bespoke gift hampers for corporate events, weddings, and festive occasions with custom ribbon engraving and personalized greeting cards.
+        </p>
+      </div>
+      <a href="index.html#reserve" class="corp-reveal corp-reveal-delay-4 btn-glow-loop shrink-0 px-7 py-3.5 rounded-full bg-gradient-to-r from-amber-500 to-amber-600 hover:from-amber-400 hover:to-amber-500 text-stone-950 font-bold text-xs uppercase tracking-wider transition-colors shadow-lg">
+        Inquire for Bulk Orders
+      </a>
+    </div>
+  </section>
+
+  <!-- FOOTER -->
+  <footer class="border-t border-[#201813] bg-[#090706] py-12 px-6 mt-12">
+    <div class="max-w-7xl mx-auto flex flex-col md:flex-row items-center justify-between text-xs text-stone-500 gap-4">
+      <div class="flex items-center gap-2">
+        <div class="w-7 h-7 rounded-full bg-amber-600 flex items-center justify-center text-white">
+          <i data-lucide="coffee" class="w-3.5 h-3.5"></i>
+        </div>
+        <span class="font-serif text-base font-bold text-white">CEYLON BREW HOUSE</span>
+      </div>
+      <p>© 2026 CEYLON BREW HOUSE • Near Kandy Lake, Kandy, Sri Lanka</p>
+      <a href="index.html" class="text-amber-400 hover:underline">← Back to Main Café</a>
+    </div>
+  </footer>
+
+  <!-- CART DRAWER -->
+  <div id="cart-drawer" class="hidden fixed inset-0 z-50 overflow-hidden bg-black/60 backdrop-blur-sm">
+    <div class="absolute inset-y-0 right-0 max-w-full flex pl-10">
+      <div class="w-screen max-w-md bg-[#130f0c] border-l border-[#2e231b] p-6 flex flex-col justify-between shadow-2xl">
+        <div>
+          <div class="flex items-center justify-between pb-4 border-b border-[#261d17]">
+            <div class="flex items-center gap-2">
+              <i data-lucide="shopping-bag" class="w-5 h-5 text-amber-400"></i>
+              <h2 class="font-serif text-lg font-bold text-white">Your Gift Basket</h2>
+            </div>
+            <button onclick="closeCart()" class="p-1 rounded-full text-stone-400 hover:text-white">
+              <i data-lucide="x" class="w-5 h-5"></i>
+            </button>
+          </div>
+          <div id="cart-items" class="py-4 space-y-4 max-h-[60vh] overflow-y-auto pr-1"></div>
+        </div>
+
+        <div id="cart-footer" class="pt-4 border-t border-[#261d17] space-y-3">
+          <div class="flex justify-between text-sm font-bold text-white">
+            <span>Estimated Total</span>
+            <span id="cart-total" class="text-amber-400">LKR 0</span>
+          </div>
+          <div id="checkout-notification" class="hidden p-3 bg-amber-500/20 border border-amber-500 rounded-xl text-center text-amber-300 text-xs font-bold animate-pulse">
+            🎁 Gift order placed! Preparing your hamper...
+          </div>
+          <button id="checkout-btn" onclick="checkout()" class="w-full py-3.5 rounded-xl bg-gradient-to-r from-amber-500 to-amber-600 hover:from-amber-400 hover:to-amber-500 text-stone-950 font-bold text-xs uppercase tracking-wider transition-all">
+            Checkout Gift Order
+          </button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    const GIFT_PACKS = [
+      {
+        id: 'gp1',
+        name: 'Royal Kandy Tea Trio',
+        price: 3500,
+        badge: 'Bestseller',
+        description: 'Three 100g artisanal tins of Ceylon Black Tea, Earl Grey, and Cinnamon Spice Tea in a handcrafted wooden box.',
+        includes: ['100g Ceylon Black Tea', '100g Earl Grey', '100g Cinnamon Spice Tea', 'Brass Tea Infuser'],
+        image: 'tea-black.jpg'
+      },
+      {
+        id: 'gp2',
+        name: 'Highland Coffee Lover Box',
+        price: 4200,
+        badge: 'Limited Edition',
+        description: 'Freshly roasted Kotmale Arabica whole beans paired with a ceramic pour-over dripper and Kithul jaggery.',
+        includes: ['250g Kotmale Roast Beans', 'Matte Ceramic Mug', 'Pure Kithul Jaggery', 'Tasting Notes Card'],
+        image: 'hero-coffee.jpg'
+      },
+      {
+        id: 'gp3',
+        name: 'Ceylon Brew House Grand Hamper',
+        price: 6800,
+        badge: 'Luxury Choice',
+        description: 'Our signature luxury hamper combining Ceylon Silver Tips, highland coffee, chocolate brownies, and spiced honey.',
+        includes: ['Silver Tips White Tea', '250g Specialty Coffee', 'Belgian Brownie Box', 'Wild Forest Honey'],
+        image: 'tea-cinnamon.jpg'
+      }
+    ];
+
+    let cart = [];
+
+    function renderPacks() {
+      const grid = document.getElementById('packs-grid');
+      grid.innerHTML = GIFT_PACKS.map((pack, idx) => `
+        <div class="animate-fade-up bg-[#14100d] border border-[#261f1a] rounded-2xl overflow-hidden hover:border-amber-600/50 transition-all flex flex-col group shadow-xl" style="animation-delay: ${idx * 120}ms">
+          <div class="relative h-56 overflow-hidden">
+            <img src="${pack.image}" alt="${pack.name}" class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-700 brightness-90">
+            <span class="absolute top-3 left-3 bg-amber-500 text-stone-950 font-bold text-[10px] uppercase tracking-wider px-3 py-1 rounded-full shadow-md">
+              ${pack.badge}
+            </span>
+          </div>
+          <div class="p-6 flex-1 flex flex-col justify-between space-y-4">
+            <div>
+              <div class="flex justify-between items-start gap-2 mb-2">
+                <h3 class="font-serif text-xl font-bold text-white group-hover:text-amber-300 transition-colors">${pack.name}</h3>
+                <span class="font-serif text-lg font-bold text-amber-400 shrink-0">LKR ${pack.price.toLocaleString()}</span>
+              </div>
+              <p class="text-xs text-stone-400 leading-relaxed mb-4">${pack.description}</p>
+              <ul class="space-y-1.5 text-xs text-stone-300 border-t border-[#261f1a] pt-3">
+                ${pack.includes.map(item => `
+                  <li class="flex items-center gap-2">
+                    <i data-lucide="check" class="w-3.5 h-3.5 text-amber-500 shrink-0"></i>
+                    <span>${item}</span>
+                  </li>
+                `).join('')}
+              </ul>
+            </div>
+            <button onclick="addToCart('${pack.id}')" class="w-full py-3 rounded-xl bg-[#1d1612] hover:bg-amber-600 border border-[#38281e] hover:border-amber-500 text-stone-200 hover:text-white text-xs font-semibold uppercase tracking-wider transition-all flex items-center justify-center gap-2">
+              <i data-lucide="shopping-bag" class="w-4 h-4"></i>
+              <span>Add Gift Pack • LKR ${pack.price.toLocaleString()}</span>
+            </button>
+          </div>
+        </div>
+      `).join('');
+      lucide.createIcons();
+    }
+
+    function addToCart(id) {
+      const pack = GIFT_PACKS.find(p => p.id === id);
+      if (!pack) return;
+      const existing = cart.find(i => i.id === id);
+      if (existing) existing.quantity += 1;
+      else cart.push({ ...pack, quantity: 1 });
+      updateCartUI();
+      openCart();
+    }
+
+    function updateQuantity(idx, delta) {
+      cart[idx].quantity += delta;
+      if (cart[idx].quantity <= 0) cart.splice(idx, 1);
+      updateCartUI();
+    }
+
+    function openCart() {
+      updateCartUI();
+      document.getElementById('cart-drawer').classList.remove('hidden');
+    }
+
+    function closeCart() {
+      document.getElementById('cart-drawer').classList.add('hidden');
+    }
+
+    function updateCartUI() {
+      const totalQty = cart.reduce((s, i) => s + i.quantity, 0);
+      const badge = document.getElementById('cart-badge');
+      if (totalQty > 0) {
+        badge.textContent = totalQty;
+        badge.classList.remove('hidden');
+      } else {
+        badge.classList.add('hidden');
+      }
+
+      const container = document.getElementById('cart-items');
+      const footer = document.getElementById('cart-footer');
+      if (cart.length === 0) {
+        container.innerHTML = `<p class="text-center py-12 text-stone-400 text-sm">Your gift basket is empty.</p>`;
+        footer.classList.add('hidden');
+      } else {
+        footer.classList.remove('hidden');
+        container.innerHTML = cart.map((item, idx) => `
+          <div class="flex gap-3 bg-[#1a1410] border border-[#2b1f18] p-3 rounded-xl">
+            <img src="${item.image}" alt="${item.name}" class="w-16 h-16 rounded-lg object-cover">
+            <div class="flex-1">
+              <h4 class="font-serif text-sm font-bold text-white">${item.name}</h4>
+              <div class="flex items-center justify-between mt-2">
+                <span class="text-xs font-bold text-amber-400">LKR ${(item.price * item.quantity).toLocaleString()}</span>
+                <div class="flex items-center gap-2 bg-[#251b14] border border-[#3b2b20] rounded-lg px-2 py-0.5">
+                  <button onclick="updateQuantity(${idx}, -1)" class="text-stone-400 hover:text-white"><i data-lucide="minus" class="w-3 h-3"></i></button>
+                  <span class="text-xs font-bold px-1 text-white">${item.quantity}</span>
+                  <button onclick="updateQuantity(${idx}, 1)" class="text-stone-400 hover:text-white"><i data-lucide="plus" class="w-3 h-3"></i></button>
+                </div>
+              </div>
+            </div>
+          </div>
+        `).join('');
+        const total = cart.reduce((s, i) => s + i.price * i.quantity, 0);
+        document.getElementById('cart-total').textContent = `LKR ${total.toLocaleString()}`;
+      }
+      lucide.createIcons();
+    }
+
+    function checkout() {
+      if (cart.length === 0) return;
+      document.getElementById('checkout-notification').classList.remove('hidden');
+      document.getElementById('checkout-btn').classList.add('hidden');
+      setTimeout(() => {
+        cart = [];
+        updateCartUI();
+        document.getElementById('checkout-notification').classList.add('hidden');
+        document.getElementById('checkout-btn').classList.remove('hidden');
+        closeCart();
+      }, 2500);
+    }
+
+    window.addEventListener('DOMContentLoaded', () => {
+      renderPacks();
+      lucide.createIcons();
+
+      // Corporate section scroll-reveal
+      const corpObs = new IntersectionObserver((entries) => {
+        entries.forEach(entry => {
+          if (entry.isIntersecting) {
+            entry.target.classList.add('is-visible');
+            corpObs.unobserve(entry.target);
+          }
+        });
+      }, { threshold: 0.15 });
+      document.querySelectorAll('.corp-reveal').forEach(el => corpObs.observe(el));
+    });
+  </script>
+</body>
+</html>

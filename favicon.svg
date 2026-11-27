@@ -1,54 +1,76 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100" width="100%" height="100%">
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 500 500" width="100%" height="100%">
+  <!-- Definitions & Palettes matching user reference -->
   <defs>
-    <!-- Rich Golden Metallic Gradient -->
-    <linearGradient id="cbhGold" x1="0%" y1="0%" x2="100%" y2="100%">
-      <stop offset="0%" stop-color="#fbbf24"/>
-      <stop offset="45%" stop-color="#d97706"/>
-      <stop offset="100%" stop-color="#78350f"/>
+    <!-- Warm Roast Brown Palette -->
+    <linearGradient id="roastOuter" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#b86929" />
+      <stop offset="100%" stop-color="#934b17" />
     </linearGradient>
 
-    <!-- Dark Luxury Espresso Gradient -->
-    <linearGradient id="cbhBg" x1="0%" y1="0%" x2="100%" y2="100%">
-      <stop offset="0%" stop-color="#1c1613"/>
-      <stop offset="50%" stop-color="#120e0c"/>
-      <stop offset="100%" stop-color="#0a0706"/>
+    <linearGradient id="roastInner" x1="0%" y1="0%" x2="0%" y2="100%">
+      <stop offset="0%" stop-color="#4d2411" />
+      <stop offset="100%" stop-color="#3b190a" />
     </linearGradient>
 
-    <!-- Subtle Inner Glow -->
-    <radialGradient id="cbhGlow" cx="50%" cy="40%" r="55%">
-      <stop offset="0%" stop-color="#f59e0b" stop-opacity="0.25"/>
-      <stop offset="100%" stop-color="#f59e0b" stop-opacity="0"/>
-    </radialGradient>
+    <filter id="badgeShadow" x="-10%" y="-10%" width="120%" height="120%">
+      <feDropShadow dx="0" dy="4" stdDeviation="6" flood-color="#000000" flood-opacity="0.45"/>
+    </filter>
   </defs>
 
-  <!-- Outer Rounded Shield / Hex-circle Emblem -->
-  <rect x="3" y="3" width="94" height="94" rx="28" fill="url(#cbhBg)" stroke="url(#cbhGold)" stroke-width="2.5"/>
-  <rect x="7" y="7" width="86" height="86" rx="24" fill="none" stroke="#d97706" stroke-width="0.8" stroke-dasharray="3 2" opacity="0.6"/>
-  <circle cx="50" cy="50" r="42" fill="url(#cbhGlow)"/>
+  <g filter="url(#badgeShadow)">
+    <!-- 1. Outermost Dark Coffee Rim Circle -->
+    <circle cx="250" cy="250" r="236" fill="#3b190a" stroke="#251006" stroke-width="6"/>
 
-  <!-- Logo Graphics: Coffee Bean & Ceylon Tea Leaf Harmony -->
-  <g transform="translate(50, 48)">
-    <!-- Elegant Ceylon Tea Leaf (Left Crest) -->
-    <path d="M-4,-24 C-20,-16 -22,4 -8,16 C-4,10 -2,0 -4,-24 Z" 
-          fill="url(#cbhGold)" opacity="0.95"/>
-    <path d="M-14,-4 C-8,4 -4,8 -4,14" 
-          stroke="#1c1613" stroke-width="1.2" stroke-linecap="round" fill="none"/>
+    <!-- 2. Thick Middle Ring (Warm Roast Ochre/Brown) -->
+    <circle cx="250" cy="250" r="222" fill="url(#roastOuter)"/>
 
-    <!-- Artisan Coffee Bean (Right Crest) -->
-    <path d="M4,-24 C20,-16 22,4 8,16 C4,10 2,0 4,-24 Z" 
-          fill="url(#cbhGold)"/>
-    <!-- Organic S-curve Crease of Single-Origin Coffee Bean -->
-    <path d="M6,-20 C14,-10 0,-2 8,12" 
-          stroke="#1c1613" stroke-width="2" stroke-linecap="round" fill="none"/>
+    <!-- 3. Outer White Concentric Divider Ring -->
+    <circle cx="250" cy="250" r="195" fill="none" stroke="#ffffff" stroke-width="12"/>
 
-    <!-- Aroma / Steam Whiff at Top -->
-    <path d="M-6,-28 C-3,-33 3,-33 5,-37" stroke="#fbbf24" stroke-width="1.8" stroke-linecap="round" fill="none" opacity="0.85"/>
-    <path d="M0,-27 C3,-31 -1,-34 1,-38" stroke="#f59e0b" stroke-width="1.5" stroke-linecap="round" fill="none" opacity="0.7"/>
+    <!-- 4. Horizontal White Wings / Banner Ribbons on Left & Right -->
+    <!-- Left Ribbon -->
+    <path d="M 14 225 L 140 225 A 195 195 0 0 1 140 275 L 14 275 A 236 236 0 0 1 14 225 Z" fill="#ffffff"/>
+    <!-- Left Dark Inset Stripes -->
+    <rect x="28" y="235" width="68" height="6" rx="2" fill="#52240f"/>
+    <rect x="28" y="247" width="68" height="6" rx="2" fill="#52240f"/>
+    <rect x="28" y="259" width="68" height="6" rx="2" fill="#52240f"/>
 
-    <!-- Pedestal Base / Cup Rim Accent -->
-    <path d="M-16,22 C-8,25 8,25 16,22 C12,27 -12,27 -16,22 Z" fill="url(#cbhGold)"/>
+    <!-- Right Ribbon -->
+    <path d="M 486 225 L 360 225 A 195 195 0 0 0 360 275 L 486 275 A 236 236 0 0 0 486 225 Z" fill="#ffffff"/>
+    <!-- Right Dark Inset Stripes -->
+    <rect x="404" y="235" width="68" height="6" rx="2" fill="#52240f"/>
+    <rect x="404" y="247" width="68" height="6" rx="2" fill="#52240f"/>
+    <rect x="404" y="259" width="68" height="6" rx="2" fill="#52240f"/>
 
-    <!-- Golden Star / Spark of Excellence -->
-    <polygon points="0,29 2,33 6,33 3,36 4,40 0,38 -4,40 -3,36 -6,33 -2,33" fill="#fbbf24"/>
+    <!-- 5. Dark Inner Coffee Medallion Core -->
+    <circle cx="250" cy="250" r="148" fill="url(#roastInner)" stroke="#220e05" stroke-width="8"/>
+    <circle cx="250" cy="250" r="142" fill="none" stroke="#ffffff" stroke-width="7"/>
+
+    <!-- 6. Center Artwork: Coffee Cup, Saucer, and Leaf/Aroma Flame -->
+    <!-- Leaf / Aroma Flame above cup -->
+    <g transform="translate(250, 195)">
+      <!-- Outer leaf silhouette (solid white) -->
+      <path d="M 0 -68 C 36 -42 38 12 0 32 C -38 12 -36 -42 0 -68 Z" fill="#ffffff"/>
+      <!-- Inner Dark Leaf Vein / Flame Cutout -->
+      <path d="M 0 -48 C 16 -28 14 6 0 20 C 6 4 10 -18 0 -48 Z" fill="#4d2411"/>
+    </g>
+
+    <!-- Coffee Cup & Handle -->
+    <g transform="translate(250, 290)">
+      <!-- Cup Handle (thick white loop with dark hole) -->
+      <path d="M 72 -32 C 108 -32 108 26 70 26 L 62 10 C 86 10 86 -16 64 -16 Z" fill="#ffffff"/>
+
+      <!-- Cup Body Outline (Solid White) -->
+      <path d="M -90 -35 L 75 -35 C 75 25 35 48 -10 48 C -55 48 -90 25 -90 -35 Z" fill="#ffffff"/>
+
+      <!-- Cup Inner Dark Shadow / Coffee Surface Arc -->
+      <path d="M -74 -20 L 59 -20 C 58 20 28 35 -10 35 C -45 35 -72 18 -74 -20 Z" fill="#4d2411"/>
+      <!-- Clean White Inner Bottom Crescent in Cup -->
+      <path d="M -64 -10 C -45 20 -5 26 30 16 C 0 24 -40 18 -64 -10 Z" fill="#ffffff"/>
+
+      <!-- Saucer Plate (Flat White Oval Base) -->
+      <path d="M -80 50 C -45 62 30 62 65 50 C 45 66 -45 66 -80 50 Z" fill="#ffffff"/>
+      <ellipse cx="-8" cy="56" rx="68" ry="4" fill="#ffffff"/>
+    </g>
   </g>
 </svg>

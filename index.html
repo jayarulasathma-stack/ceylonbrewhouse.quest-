@@ -252,7 +252,25 @@
         >
           Book Lounge
         </a>
+        <button
+          id="mobile-menu-btn"
+          onclick="toggleMobileMenu()"
+          class="md:hidden p-2.5 rounded-xl bg-[#1b1612] hover:bg-[#251e18] border border-[#382b22] text-white transition-all active:scale-95"
+          aria-label="Toggle Menu"
+        >
+          <i data-lucide="menu" class="w-5 h-5"></i>
+        </button>
       </div>
+    </div>
+
+    <!-- Mobile Dropdown Menu (md:hidden) -->
+    <div id="mobile-menu" class="hidden md:hidden border-t border-[#261f1a] bg-[#0d0b09]/95 backdrop-blur-md px-6 py-4 space-y-3 text-sm font-medium text-stone-300">
+      <a href="#hero" onclick="closeMobileMenu()" class="block py-1.5 hover:text-amber-400 transition-colors">Home</a>
+      <a href="#story" onclick="closeMobileMenu()" class="block py-1.5 hover:text-amber-400 transition-colors">About / Our Story</a>
+      <a href="#menu" onclick="closeMobileMenu()" class="block py-1.5 hover:text-amber-400 transition-colors">Menu</a>
+      <a href="gift-packs.html" onclick="closeMobileMenu()" class="block py-1.5 hover:text-amber-400 transition-colors">Gift Packs</a>
+      <a href="#menu" onclick="closeMobileMenu()" class="block py-1.5 hover:text-amber-400 transition-colors">Gallery</a>
+      <a href="#reserve" onclick="closeMobileMenu()" class="block py-1.5 hover:text-amber-400 transition-colors">Contact & Reservations</a>
     </div>
   </nav>
 
@@ -1246,6 +1264,16 @@
       closeModal();
       updateCartUI();
       openCart();
+    }
+
+    // Mobile Menu Toggle
+    function toggleMobileMenu() {
+      const menu = document.getElementById('mobile-menu');
+      if (menu) menu.classList.toggle('hidden');
+    }
+    function closeMobileMenu() {
+      const menu = document.getElementById('mobile-menu');
+      if (menu) menu.classList.add('hidden');
     }
 
     // Cart Drawer Management

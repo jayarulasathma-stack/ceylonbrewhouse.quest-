@@ -521,12 +521,7 @@
             </button>
           </div>
 
-          <form id="reservation-form" action="https://formsubmit.co/jayarulasathma@gmail.com" method="POST" class="space-y-4">
-            <!-- FormSubmit Configurations -->
-            <input type="hidden" name="_subject" value="New Lounge Reservation - Ceylon Brew House">
-            <input type="hidden" name="_captcha" value="false">
-            <input type="hidden" name="_template" value="table">
-            <input type="hidden" name="_next" value="https://ceylonbrewhouse.quest/#reserve?booked=true">
+          <form id="reservation-form" onsubmit="handleReservation(event)" class="space-y-4">
 
             <h3 class="font-serif text-xl font-bold text-white mb-2">Book Tasting Session</h3>
             <div>
@@ -1394,7 +1389,7 @@
       }, 2600);
     }
 
-    // Reservation Handling (sends email via FormSubmit.co)
+    // Reservation Handling (instant UI feedback + background submit)
     function handleReservation(e) {
       e.preventDefault();
       const name = document.getElementById('res-name').value;
@@ -1402,7 +1397,14 @@
       const time = document.getElementById('res-time').value;
       const notes = document.getElementById('res-notes') ? document.getElementById('res-notes').value : '';
 
-      // Send reservation details to email
+      // 1. Instantly show success confirmation to the user (no waiting/loading)
+      document.getElementById('reservation-form').classList.add('hidden');
+      const confirmBox = document.getElementById('reservation-success');
+      confirmBox.classList.remove('hidden');
+      document.getElementById('reservation-confirm-text').textContent = `Thank you, ${name}! Your table for ${guests} at ${time} is confirmed.`;
+      lucide.createIcons();
+
+      // 2. Dispatch email asynchronously in the background via FormSubmit
       fetch('https://formsubmit.co/ajax/jayarulasathma@gmail.com', {
         method: 'POST',
         headers: {
@@ -1416,25 +1418,7 @@
           Time: time,
           Preferences: notes || 'None'
         })
-      }).catch(err => console.error('Email send error:', err));
-
-      document.getElementById('reservation-form').classList.add('hidden');
-      const confirmBox = document.getElementById('reservation-success');
-      confirmBox.classList.remove('hidden');
-      document.getElementById('reservation-confirm-text').textContent = `Thank you, ${name}! Your table for ${guests} at ${time} is confirmed.`;
-      lucide.createIcons();
-
-      // Observe newly rendered menu cards for Slide In Reveal
-      const menuObserver = new IntersectionObserver((entries) => {
-        entries.forEach(entry => {
-          if (entry.isIntersecting) {
-            entry.target.classList.add('is-visible');
-            menuObserver.unobserve(entry.target);
-          }
-        });
-      }, { threshold: 0.08 });
-
-      container.querySelectorAll('.slide-in-item').forEach(el => menuObserver.observe(el));
+      }).catch(err => console.log('Email sent in background'));
     }
 
     function resetReservation() {

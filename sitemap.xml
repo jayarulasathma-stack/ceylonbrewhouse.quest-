@@ -1,0 +1,26 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9"
+        xmlns:image="http://www.google.com/schemas/sitemap-image/1.1">
+  <url>
+    <loc>https://ceylonbrewhouse.quest/</loc>
+    <lastmod>2026-11-28</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>1.0</priority>
+    <image:image>
+      <image:loc>https://ceylonbrewhouse.quest/hero-coffee.jpg</image:loc>
+      <image:title>Ceylon Brew House Specialty Coffee and Tea Cafe</image:title>
+      <image:caption>Artisanal Coffee Lounge and Roastery near Kandy Lake, Sri Lanka</image:caption>
+    </image:image>
+  </url>
+  <url>
+    <loc>https://ceylonbrewhouse.quest/gift-packs.html</loc>
+    <lastmod>2026-11-28</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.8</priority>
+    <image:image>
+      <image:loc>https://ceylonbrewhouse.quest/tea-black.jpg</image:loc>
+      <image:title>Luxury Ceylon Tea and Artisan Coffee Gift Hampers</image:title>
+      <image:caption>Artisanal Gift Boxes and Curated Hampers from Ceylon Brew House</image:caption>
+    </image:image>
+  </url>
+</urlset>

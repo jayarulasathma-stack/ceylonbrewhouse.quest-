@@ -521,12 +521,19 @@
             </button>
           </div>
 
-          <form id="reservation-form" onsubmit="handleReservation(event)" class="space-y-4">
+          <form id="reservation-form" action="https://formsubmit.co/d56d0af1-9951-4e5c-a0fb-57c3406bea54" method="POST" class="space-y-4">
+            <!-- FormSubmit Configurations -->
+            <input type="hidden" name="_subject" value="New Lounge Reservation - Ceylon Brew House">
+            <input type="hidden" name="_captcha" value="false">
+            <input type="hidden" name="_template" value="table">
+            <input type="hidden" name="_next" value="https://ceylonbrewhouse.quest/#reserve?booked=true">
+
             <h3 class="font-serif text-xl font-bold text-white mb-2">Book Tasting Session</h3>
             <div>
               <label class="block text-xs uppercase tracking-wider text-stone-400 mb-1">Your Full Name</label>
               <input 
                 id="res-name"
+                name="Customer_Name"
                 type="text" 
                 required
                 placeholder="e.g. Liam Sterling"
@@ -537,7 +544,7 @@
             <div class="grid grid-cols-2 gap-4">
               <div>
                 <label class="block text-xs uppercase tracking-wider text-stone-400 mb-1">Party Size</label>
-                <select id="res-guests" class="w-full bg-[#1b1511] border border-[#33251c] rounded-xl px-3 py-2.5 text-sm text-white focus:outline-none focus:border-amber-500">
+                <select id="res-guests" name="Party_Size" class="w-full bg-[#1b1511] border border-[#33251c] rounded-xl px-3 py-2.5 text-sm text-white focus:outline-none focus:border-amber-500">
                   <option>1 Person</option>
                   <option selected>2 Guests</option>
                   <option>3 - 4 Guests</option>
@@ -547,7 +554,7 @@
 
               <div>
                 <label class="block text-xs uppercase tracking-wider text-stone-400 mb-1">Time</label>
-                <select id="res-time" class="w-full bg-[#1b1511] border border-[#33251c] rounded-xl px-3 py-2.5 text-sm text-white focus:outline-none focus:border-amber-500">
+                <select id="res-time" name="Reservation_Time" class="w-full bg-[#1b1511] border border-[#33251c] rounded-xl px-3 py-2.5 text-sm text-white focus:outline-none focus:border-amber-500">
                   <option>09:00 AM (Morning Brew)</option>
                   <option>13:00 PM (Afternoon Flight)</option>
                   <option selected>17:00 PM (Golden Hour)</option>
@@ -560,6 +567,7 @@
               <label class="block text-xs uppercase tracking-wider text-stone-400 mb-1">Roast & Sensory Preferences</label>
               <textarea 
                 id="res-notes"
+                name="Preferences"
                 rows="2"
                 placeholder="e.g. Prefer floral Ethiopian notes, paired with oat milk..."
                 class="w-full bg-[#1b1511] border border-[#33251c] rounded-xl px-4 py-2 text-sm text-white focus:outline-none focus:border-amber-500"
@@ -1437,6 +1445,13 @@
 
     // Initial load
     window.addEventListener('DOMContentLoaded', () => {
+      // Check if redirected after successful reservation
+      if (window.location.href.includes('booked=true')) {
+        document.getElementById('reservation-form').classList.add('hidden');
+        document.getElementById('reservation-success').classList.remove('hidden');
+        document.getElementById('reservation-confirm-text').textContent = 'Your tasting table reservation has been received! Our team will contact you shortly.';
+      }
+
       renderMenu();
       lucide.createIcons();
 

@@ -1659,6 +1659,33 @@
         revealObserver.observe(el);
       });
 
+      // === NAVBAR SCROLL FILL EFFECT (runs always, independent of reduced-motion) ===
+      (function() {
+        const navbar = document.getElementById('navbar');
+        function updateNavbar() {
+          if (!navbar) return;
+          if (window.scrollY > 60) {
+            navbar.classList.add('navbar-scrolled');
+            navbar.classList.remove('navbar-top');
+          } else {
+            navbar.classList.remove('navbar-scrolled');
+            navbar.classList.add('navbar-top');
+          }
+        }
+        // Set state immediately on load
+        updateNavbar();
+        let navTicking = false;
+        window.addEventListener('scroll', function() {
+          if (!navTicking) {
+            window.requestAnimationFrame(function() {
+              updateNavbar();
+              navTicking = false;
+            });
+            navTicking = true;
+          }
+        }, { passive: true });
+      })();
+
       // Smooth Parallax Scrolling
       const prefersReducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
       if (!prefersReducedMotion) {
@@ -1670,18 +1697,6 @@
           if (!ticking) {
             window.requestAnimationFrame(() => {
               const scrollY = window.scrollY;
-
-              // === NAVBAR SCROLL FILL EFFECT ===
-              const navbar = document.getElementById('navbar');
-              if (navbar) {
-                if (scrollY > 60) {
-                  navbar.classList.add('navbar-scrolled');
-                  navbar.classList.remove('navbar-top');
-                } else {
-                  navbar.classList.remove('navbar-scrolled');
-                  navbar.classList.add('navbar-top');
-                }
-              }
 
               if (heroParallax && scrollY < window.innerHeight * 1.2) {
                 heroParallax.style.transform = `translate3d(0, ${scrollY * 0.35}px, 0)`;

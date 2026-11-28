@@ -157,6 +157,25 @@
       color: #f3ede7;
       overflow-x: hidden;
     }
+    /* ===== NAVBAR SCROLL FILL EFFECT ===== */
+    #navbar {
+      background: transparent;
+      border-bottom-color: transparent;
+    }
+    #navbar.navbar-scrolled {
+      background: rgba(13, 11, 9, 0.97);
+      backdrop-filter: blur(16px);
+      -webkit-backdrop-filter: blur(16px);
+      border-bottom-color: rgba(146, 90, 50, 0.25);
+      box-shadow: 0 4px 32px rgba(0,0,0,0.55), 0 1px 0 rgba(180,120,60,0.12);
+      padding-top: 0.6rem;
+      padding-bottom: 0.6rem;
+    }
+    #navbar.navbar-top {
+      background: transparent;
+      border-bottom-color: transparent;
+      box-shadow: none;
+    }
     ::-webkit-scrollbar { width: 8px; }
     ::-webkit-scrollbar-track { background: #0b0908; }
     ::-webkit-scrollbar-thumb { background: #2e2621; border-radius: 4px; }
@@ -225,7 +244,7 @@
   </div>
 
   <!-- NAVIGATION BAR -->
-  <nav class="sticky top-0 z-40 border-b border-[#261f1a] py-4 bg-[#0d0b09]/95 backdrop-blur-md">
+  <nav id="navbar" class="sticky top-0 z-40 transition-all duration-500 border-b border-transparent py-4 bg-transparent">
     <div class="max-w-7xl mx-auto px-6 flex items-center justify-between">
       <a href="index.html" class="flex items-center gap-3 group">
         <img src="favicon.svg" alt="Ceylon Brew House Logo" class="w-10 h-10 rounded-xl shadow-lg shadow-amber-950/60 ring-1 ring-amber-500/40 group-hover:ring-amber-400 group-hover:scale-105 transition-all duration-300" />
@@ -537,6 +556,27 @@
         });
       }, { threshold: 0.15 });
       document.querySelectorAll('.corp-reveal').forEach(el => corpObs.observe(el));
+
+      // === NAVBAR SCROLL FILL EFFECT ===
+      const navbar = document.getElementById('navbar');
+      let navbarTicking = false;
+      window.addEventListener('scroll', () => {
+        if (!navbarTicking) {
+          window.requestAnimationFrame(() => {
+            if (navbar) {
+              if (window.scrollY > 60) {
+                navbar.classList.add('navbar-scrolled');
+                navbar.classList.remove('navbar-top');
+              } else {
+                navbar.classList.remove('navbar-scrolled');
+                navbar.classList.add('navbar-top');
+              }
+            }
+            navbarTicking = false;
+          });
+          navbarTicking = true;
+        }
+      }, { passive: true });
     });
   </script>
 </body>

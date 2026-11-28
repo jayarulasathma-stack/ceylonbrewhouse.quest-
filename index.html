@@ -214,6 +214,26 @@
       color: #f3ede7;
       overflow-x: hidden;
     }
+
+    /* ===== NAVBAR SCROLL FILL EFFECT ===== */
+    #navbar {
+      background: transparent;
+      border-bottom-color: transparent;
+    }
+    #navbar.navbar-scrolled {
+      background: rgba(13, 11, 9, 0.97);
+      backdrop-filter: blur(16px);
+      -webkit-backdrop-filter: blur(16px);
+      border-bottom-color: rgba(146, 90, 50, 0.25);
+      box-shadow: 0 4px 32px rgba(0,0,0,0.55), 0 1px 0 rgba(180,120,60,0.12);
+      padding-top: 0.6rem;
+      padding-bottom: 0.6rem;
+    }
+    #navbar.navbar-top {
+      background: transparent;
+      border-bottom-color: transparent;
+      box-shadow: none;
+    }
     ::-webkit-scrollbar {
       width: 8px;
     }
@@ -375,7 +395,7 @@
   </div>
 
   <!-- NAVIGATION BAR -->
-  <nav id="navbar" class="sticky top-0 z-40 transition-all duration-300 border-b border-transparent py-4 bg-[#0d0b09]/90 backdrop-blur-md">
+  <nav id="navbar" class="sticky top-0 z-40 transition-all duration-500 border-b border-transparent py-4 bg-transparent">
     <div class="max-w-7xl mx-auto px-6 flex items-center justify-between">
       <div class="flex items-center gap-3">
         <a href="#hero" class="flex items-center gap-3 group">
@@ -1650,6 +1670,19 @@
           if (!ticking) {
             window.requestAnimationFrame(() => {
               const scrollY = window.scrollY;
+
+              // === NAVBAR SCROLL FILL EFFECT ===
+              const navbar = document.getElementById('navbar');
+              if (navbar) {
+                if (scrollY > 60) {
+                  navbar.classList.add('navbar-scrolled');
+                  navbar.classList.remove('navbar-top');
+                } else {
+                  navbar.classList.remove('navbar-scrolled');
+                  navbar.classList.add('navbar-top');
+                }
+              }
+
               if (heroParallax && scrollY < window.innerHeight * 1.2) {
                 heroParallax.style.transform = `translate3d(0, ${scrollY * 0.35}px, 0)`;
               }

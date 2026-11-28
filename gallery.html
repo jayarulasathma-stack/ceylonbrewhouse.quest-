@@ -1,0 +1,472 @@
+<!doctype html>
+<html lang="en" class="scroll-smooth">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <link rel="icon" type="image/svg+xml" href="favicon.svg" />
+
+  <!-- Primary Meta Tags -->
+  <title>Gallery | CEYLON BREW HOUSE — Specialty Coffee & Tea Lounge in Kandy</title>
+  <meta name="title" content="Gallery | CEYLON BREW HOUSE — Specialty Coffee & Tea Lounge in Kandy" />
+  <meta name="description" content="Explore the visual story of Ceylon Brew House in Kandy: our volcanic stone espresso lounge, single-origin pour-overs, hand-picked Ceylon tea leaves, and artisanal short eats." />
+  <meta name="robots" content="index, follow" />
+  <link rel="canonical" href="https://ceylonbrewhouse.quest/gallery.html" />
+
+  <!-- Open Graph -->
+  <meta property="og:type" content="website" />
+  <meta property="og:url" content="https://ceylonbrewhouse.quest/gallery.html" />
+  <meta property="og:title" content="Gallery | CEYLON BREW HOUSE" />
+  <meta property="og:description" content="Step inside Ceylon Brew House near Kandy Lake — artisanal coffee craft, Ceylon tea heritage, and warm copper-lit ambiance." />
+  <meta property="og:image" content="https://ceylonbrewhouse.quest/gallery-lounge.jpg" />
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400..900;1,400..900&family=Plus+Jakarta+Sans:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script src="https://unpkg.com/lucide@latest"></script>
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          fontFamily: {
+            serif: ['"Playfair Display"', 'Georgia', 'serif'],
+            sans: ['"Plus Jakarta Sans"', 'Inter', 'sans-serif'],
+          }
+        }
+      }
+    }
+  </script>
+  <style>
+    body {
+      background-color: #0b0908;
+      color: #f3ede7;
+      overflow-x: hidden;
+    }
+    /* ===== NAVBAR SCROLL FILL EFFECT ===== */
+    #navbar {
+      background: transparent;
+      border-bottom-color: transparent;
+    }
+    #navbar.navbar-scrolled {
+      background: rgba(13, 11, 9, 0.97);
+      backdrop-filter: blur(16px);
+      -webkit-backdrop-filter: blur(16px);
+      border-bottom-color: rgba(146, 90, 50, 0.25);
+      box-shadow: 0 4px 32px rgba(0,0,0,0.55), 0 1px 0 rgba(180,120,60,0.12);
+      padding-top: 0.6rem;
+      padding-bottom: 0.6rem;
+    }
+    #navbar.navbar-top {
+      background: transparent;
+      border-bottom-color: transparent;
+      box-shadow: none;
+    }
+    ::-webkit-scrollbar { width: 8px; }
+    ::-webkit-scrollbar-track { background: #0b0908; }
+    ::-webkit-scrollbar-thumb { background: #2e2621; border-radius: 4px; }
+    ::-webkit-scrollbar-thumb:hover { background: #b17d5e; }
+
+    @keyframes fadeUp {
+      from { opacity: 0; transform: translateY(24px); filter: blur(6px); }
+      to { opacity: 1; transform: translateY(0); filter: blur(0px); }
+    }
+    .animate-fade-up {
+      opacity: 0;
+      animation: fadeUp 0.85s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+    }
+    .delay-1 { animation-delay: 0.1s; }
+    .delay-2 { animation-delay: 0.25s; }
+    .delay-3 { animation-delay: 0.4s; }
+
+    .gallery-card {
+      opacity: 0;
+      transform: translateY(28px);
+      transition: opacity 0.7s cubic-bezier(0.16,1,0.3,1), transform 0.7s cubic-bezier(0.16,1,0.3,1), border-color 0.3s ease, box-shadow 0.3s ease;
+    }
+    .gallery-card.is-visible {
+      opacity: 1;
+      transform: translateY(0);
+    }
+  </style>
+</head>
+<body class="selection:bg-amber-700 selection:text-white">
+  <!-- SCROLL PROGRESS BAR -->
+  <div id="scroll-progress" class="fixed top-0 left-0 h-[3px] w-0 bg-gradient-to-r from-amber-600 via-amber-400 to-yellow-300 z-50 shadow-[0_0_10px_rgba(245,158,11,0.7)] pointer-events-none"></div>
+
+  <!-- TOP ANNOUNCEMENT BAR -->
+  <div class="bg-[#181310] border-b border-[#2b211a] py-2 px-4 text-xs tracking-wider text-amber-200/90 text-center flex items-center justify-center gap-2">
+    <i data-lucide="camera" class="w-3.5 h-3.5 text-amber-400"></i>
+    <span>Inside Ceylon Brew House — Crafted Moments Near Kandy Lake</span>
+    <a href="index.html#reserve" class="hidden md:inline-block bg-amber-500/20 hover:bg-amber-500/35 text-amber-300 px-2.5 py-0.5 rounded-full text-[10px] font-semibold border border-amber-500/30 transition-all">BOOK LOUNGE</a>
+  </div>
+
+  <!-- NAVIGATION BAR -->
+  <nav id="navbar" class="sticky top-0 z-40 transition-all duration-500 border-b border-transparent py-4 bg-transparent">
+    <div class="max-w-7xl mx-auto px-6 flex items-center justify-between">
+      <a href="index.html" class="flex items-center gap-3 group">
+        <img src="favicon.svg" alt="Ceylon Brew House Logo" class="w-10 h-10 rounded-xl shadow-lg shadow-amber-950/60 ring-1 ring-amber-500/40 group-hover:ring-amber-400 group-hover:scale-105 transition-all duration-300" />
+        <div>
+          <span class="font-serif text-2xl font-bold tracking-wider text-white group-hover:text-amber-100 transition-colors">CEYLON BREW HOUSE</span>
+          <p class="text-[10px] uppercase tracking-widest text-amber-400/80 -mt-1 font-semibold">Specialty Sri Lankan Tea and Coffee Café</p>
+        </div>
+      </a>
+
+      <div class="hidden md:flex items-center gap-6 lg:gap-7 text-sm font-medium text-stone-300">
+        <a href="index.html#hero" class="hover:text-amber-400 transition-colors">Home</a>
+        <a href="index.html#story" class="hover:text-amber-400 transition-colors">About / Our Story</a>
+        <a href="index.html#menu" class="hover:text-amber-400 transition-colors">Menu</a>
+        <a href="gift-packs.html" class="hover:text-amber-400 transition-colors">Gift Packs</a>
+        <a href="gallery.html" class="text-amber-400 font-semibold">Gallery</a>
+        <a href="index.html#reserve" class="hover:text-amber-400 transition-colors">Contact & Reservations</a>
+      </div>
+
+      <div class="flex items-center gap-4">
+        <a 
+          href="index.html#reserve"
+          class="hidden sm:inline-flex items-center gap-2 px-5 py-2.5 rounded-full bg-gradient-to-r from-amber-600 to-amber-700 hover:from-amber-500 hover:to-amber-600 text-white text-xs font-semibold uppercase tracking-wider transition-all shadow-lg shadow-amber-950/60"
+        >
+          Book Lounge
+        </a>
+        <button
+          id="mobile-menu-btn"
+          onclick="toggleMobileMenu()"
+          class="md:hidden p-2.5 rounded-xl bg-[#1b1612] hover:bg-[#251e18] border border-[#382b22] text-white transition-all active:scale-95"
+          aria-label="Toggle Menu"
+        >
+          <i data-lucide="menu" class="w-5 h-5"></i>
+        </button>
+      </div>
+    </div>
+
+    <!-- Mobile Dropdown Menu -->
+    <div id="mobile-menu" class="hidden md:hidden border-t border-[#261f1a] bg-[#0d0b09]/95 backdrop-blur-md px-6 py-4 space-y-3 text-sm font-medium text-stone-300">
+      <a href="index.html#hero" onclick="closeMobileMenu()" class="block py-1.5 hover:text-amber-400 transition-colors">Home</a>
+      <a href="index.html#story" onclick="closeMobileMenu()" class="block py-1.5 hover:text-amber-400 transition-colors">About / Our Story</a>
+      <a href="index.html#menu" onclick="closeMobileMenu()" class="block py-1.5 hover:text-amber-400 transition-colors">Menu</a>
+      <a href="gift-packs.html" onclick="closeMobileMenu()" class="block py-1.5 hover:text-amber-400 transition-colors">Gift Packs</a>
+      <a href="gallery.html" onclick="closeMobileMenu()" class="block py-1.5 text-amber-400 font-semibold">Gallery</a>
+      <a href="index.html#reserve" onclick="closeMobileMenu()" class="block py-1.5 hover:text-amber-400 transition-colors">Contact & Reservations</a>
+    </div>
+  </nav>
+
+  <!-- GALLERY HERO -->
+  <section class="relative py-20 px-6 border-b border-[#221a15] overflow-hidden">
+    <div class="absolute inset-0 bg-[radial-gradient(ellipse_at_top,_var(--tw-gradient-stops))] from-amber-900/20 via-[#0b0908] to-[#0b0908] pointer-events-none"></div>
+    <div class="max-w-5xl mx-auto text-center space-y-5 relative z-10">
+      <div class="animate-fade-up delay-1 inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-amber-900/30 border border-amber-500/30 text-amber-300 text-xs tracking-widest uppercase font-semibold">
+        <i data-lucide="sparkles" class="w-3.5 h-3.5"></i> Visual Journey
+      </div>
+      <h1 class="animate-fade-up delay-2 font-serif text-4xl md:text-6xl font-bold text-white leading-tight">
+        Moments at <span class="text-transparent bg-clip-text bg-gradient-to-r from-amber-300 via-amber-500 to-amber-300 italic">Ceylon Brew House</span>
+      </h1>
+      <p class="animate-fade-up delay-3 text-stone-300 text-base md:text-lg max-w-2xl mx-auto leading-relaxed">
+        From mist-kissed highland tea estates to the warm copper glow of our Kandy lounge — explore the craft, aroma, and atmosphere behind every cup.
+      </p>
+
+      <!-- Category Filter Pills -->
+      <div class="animate-fade-up delay-3 flex flex-wrap items-center justify-center gap-3 pt-4">
+        <button onclick="filterGallery('all', this)" class="filter-btn active px-5 py-2 rounded-full text-xs font-semibold uppercase tracking-wider bg-amber-600 text-stone-950 shadow-lg shadow-amber-950/50 transition-all">
+          All Moments
+        </button>
+        <button onclick="filterGallery('lounge', this)" class="filter-btn px-5 py-2 rounded-full text-xs font-semibold uppercase tracking-wider bg-[#181310] text-stone-300 border border-[#2d221b] hover:border-amber-500/50 hover:text-amber-300 transition-all">
+          Lounge & Ambiance
+        </button>
+        <button onclick="filterGallery('craft', this)" class="filter-btn px-5 py-2 rounded-full text-xs font-semibold uppercase tracking-wider bg-[#181310] text-stone-300 border border-[#2d221b] hover:border-amber-500/50 hover:text-amber-300 transition-all">
+          Brewing Craft
+        </button>
+        <button onclick="filterGallery('heritage', this)" class="filter-btn px-5 py-2 rounded-full text-xs font-semibold uppercase tracking-wider bg-[#181310] text-stone-300 border border-[#2d221b] hover:border-amber-500/50 hover:text-amber-300 transition-all">
+          Ceylon Heritage
+        </button>
+      </div>
+    </div>
+  </section>
+
+  <!-- GALLERY BENTO GRID -->
+  <section class="py-16 px-6 max-w-7xl mx-auto">
+    <div id="gallery-grid" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
+      <!-- Featured Wide Card -->
+      <div onclick="openLightbox(0)" data-category="lounge" class="gallery-card md:col-span-2 group relative rounded-2xl overflow-hidden bg-[#14100d] border border-[#2a2019] hover:border-amber-500/50 cursor-pointer shadow-xl hover:shadow-amber-950/40 aspect-[16/10] md:aspect-[16/9]">
+        <img src="gallery-lounge.jpg" alt="Ceylon Brew House Copper-Lit Stone Lounge" class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-700" loading="lazy" />
+        <div class="absolute inset-0 bg-gradient-to-t from-[#0b0908] via-[#0b0908]/25 to-transparent opacity-80 group-hover:opacity-90 transition-opacity"></div>
+        <div class="absolute bottom-0 left-0 right-0 p-6 md:p-8 flex items-end justify-between">
+          <div>
+            <span class="text-[10px] uppercase tracking-widest text-amber-400 font-semibold">Lounge & Ambiance</span>
+            <h3 class="font-serif text-xl md:text-2xl font-bold text-white mt-1">The Volcanic Stone & Copper Lounge</h3>
+            <p class="text-stone-300 text-xs md:text-sm mt-1 max-w-lg">Warm pendant lights, handcrafted timber tables, and freshly brewed espresso near Kandy Lake.</p>
+          </div>
+          <span class="w-10 h-10 rounded-full bg-amber-500/20 border border-amber-500/40 text-amber-300 flex items-center justify-center shrink-0 group-hover:bg-amber-500 group-hover:text-stone-950 transition-all">
+            <i data-lucide="maximize-2" class="w-4 h-4"></i>
+          </span>
+        </div>
+      </div>
+
+      <!-- Card 2: Barista Tamping -->
+      <div onclick="openLightbox(1)" data-category="craft" class="gallery-card group relative rounded-2xl overflow-hidden bg-[#14100d] border border-[#2a2019] hover:border-amber-500/50 cursor-pointer shadow-xl hover:shadow-amber-950/40 aspect-[4/3] lg:aspect-auto">
+        <img src="gallery-barista.jpg" alt="Precision Espresso Tamping" class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-700" loading="lazy" />
+        <div class="absolute inset-0 bg-gradient-to-t from-[#0b0908] via-[#0b0908]/20 to-transparent opacity-80 group-hover:opacity-90 transition-opacity"></div>
+        <div class="absolute bottom-0 left-0 right-0 p-6 flex items-end justify-between">
+          <div>
+            <span class="text-[10px] uppercase tracking-widest text-amber-400 font-semibold">Brewing Craft</span>
+            <h3 class="font-serif text-xl font-bold text-white mt-1">Precision Espresso Tamping</h3>
+            <p class="text-stone-300 text-xs mt-1">92°C extraction calibrated for rich golden crema.</p>
+          </div>
+          <span class="w-9 h-9 rounded-full bg-amber-500/20 border border-amber-500/40 text-amber-300 flex items-center justify-center shrink-0 group-hover:bg-amber-500 group-hover:text-stone-950 transition-all">
+            <i data-lucide="maximize-2" class="w-4 h-4"></i>
+          </span>
+        </div>
+      </div>
+
+      <!-- Card 3: Ceylon Tea Harvest -->
+      <div onclick="openLightbox(2)" data-category="heritage" class="gallery-card group relative rounded-2xl overflow-hidden bg-[#14100d] border border-[#2a2019] hover:border-amber-500/50 cursor-pointer shadow-xl hover:shadow-amber-950/40 aspect-[4/3]">
+        <img src="gallery-tea-harvest.jpg" alt="Hand-Picked Ceylon Tea Leaves" class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-700" loading="lazy" />
+        <div class="absolute inset-0 bg-gradient-to-t from-[#0b0908] via-[#0b0908]/20 to-transparent opacity-80 group-hover:opacity-90 transition-opacity"></div>
+        <div class="absolute bottom-0 left-0 right-0 p-6 flex items-end justify-between">
+          <div>
+            <span class="text-[10px] uppercase tracking-widest text-amber-400 font-semibold">Ceylon Heritage</span>
+            <h3 class="font-serif text-xl font-bold text-white mt-1">Two Leaves & A Bud</h3>
+            <p class="text-stone-300 text-xs mt-1">Hand-plucked in the misty highlands of Sri Lanka.</p>
+          </div>
+          <span class="w-9 h-9 rounded-full bg-amber-500/20 border border-amber-500/40 text-amber-300 flex items-center justify-center shrink-0 group-hover:bg-amber-500 group-hover:text-stone-950 transition-all">
+            <i data-lucide="maximize-2" class="w-4 h-4"></i>
+          </span>
+        </div>
+      </div>
+
+      <!-- Card 4: Glass Cup Ceylon Tea -->
+      <div onclick="openLightbox(3)" data-category="heritage" class="gallery-card group relative rounded-2xl overflow-hidden bg-[#14100d] border border-[#2a2019] hover:border-amber-500/50 cursor-pointer shadow-xl hover:shadow-amber-950/40 aspect-[4/3]">
+        <img src="gallery-ceylon-tea.jpg" alt="Single-Estate Amber Ceylon Tea" class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-700" loading="lazy" />
+        <div class="absolute inset-0 bg-gradient-to-t from-[#0b0908] via-[#0b0908]/20 to-transparent opacity-80 group-hover:opacity-90 transition-opacity"></div>
+        <div class="absolute bottom-0 left-0 right-0 p-6 flex items-end justify-between">
+          <div>
+            <span class="text-[10px] uppercase tracking-widest text-amber-400 font-semibold">Ceylon Heritage</span>
+            <h3 class="font-serif text-xl font-bold text-white mt-1">Liquid Amber Infusion</h3>
+            <p class="text-stone-300 text-xs mt-1">Pure loose-leaf Ceylon black tea served on volcanic slate.</p>
+          </div>
+          <span class="w-9 h-9 rounded-full bg-amber-500/20 border border-amber-500/40 text-amber-300 flex items-center justify-center shrink-0 group-hover:bg-amber-500 group-hover:text-stone-950 transition-all">
+            <i data-lucide="maximize-2" class="w-4 h-4"></i>
+          </span>
+        </div>
+      </div>
+
+      <!-- Card 5: Vintage Copper Kettle -->
+      <div onclick="openLightbox(4)" data-category="craft" class="gallery-card group relative rounded-2xl overflow-hidden bg-[#14100d] border border-[#2a2019] hover:border-amber-500/50 cursor-pointer shadow-xl hover:shadow-amber-950/40 aspect-[4/3]">
+        <img src="gallery-kettle.jpg" alt="Steaming Vintage Copper Kettle" class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-700" loading="lazy" />
+        <div class="absolute inset-0 bg-gradient-to-t from-[#0b0908] via-[#0b0908]/20 to-transparent opacity-80 group-hover:opacity-90 transition-opacity"></div>
+        <div class="absolute bottom-0 left-0 right-0 p-6 flex items-end justify-between">
+          <div>
+            <span class="text-[10px] uppercase tracking-widest text-amber-400 font-semibold">Brewing Craft</span>
+            <h3 class="font-serif text-xl font-bold text-white mt-1">Artisanal Copper Steep</h3>
+            <p class="text-stone-300 text-xs mt-1">Slow-heated spring water for delicate aromatic extraction.</p>
+          </div>
+          <span class="w-9 h-9 rounded-full bg-amber-500/20 border border-amber-500/40 text-amber-300 flex items-center justify-center shrink-0 group-hover:bg-amber-500 group-hover:text-stone-950 transition-all">
+            <i data-lucide="maximize-2" class="w-4 h-4"></i>
+          </span>
+        </div>
+      </div>
+
+      <!-- Card 6: Golden Pastry -->
+      <div onclick="openLightbox(5)" data-category="craft" class="gallery-card group relative rounded-2xl overflow-hidden bg-[#14100d] border border-[#2a2019] hover:border-amber-500/50 cursor-pointer shadow-xl hover:shadow-amber-950/40 aspect-[4/3]">
+        <img src="gallery-pastry.jpg" alt="Flaky Spiced Chicken Pastry" class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-700" loading="lazy" />
+        <div class="absolute inset-0 bg-gradient-to-t from-[#0b0908] via-[#0b0908]/20 to-transparent opacity-80 group-hover:opacity-90 transition-opacity"></div>
+        <div class="absolute bottom-0 left-0 right-0 p-6 flex items-end justify-between">
+          <div>
+            <span class="text-[10px] uppercase tracking-widest text-amber-400 font-semibold">Brewing Craft</span>
+            <h3 class="font-serif text-xl font-bold text-white mt-1">Golden Flaky Short Eats</h3>
+            <p class="text-stone-300 text-xs mt-1">Baked fresh with Ceylon cinnamon, cardamom &amp; savory spice.</p>
+          </div>
+          <span class="w-9 h-9 rounded-full bg-amber-500/20 border border-amber-500/40 text-amber-300 flex items-center justify-center shrink-0 group-hover:bg-amber-500 group-hover:text-stone-950 transition-all">
+            <i data-lucide="maximize-2" class="w-4 h-4"></i>
+          </span>
+        </div>
+      </div>
+
+      <!-- Card 7: Cozy Workspace -->
+      <div onclick="openLightbox(6)" data-category="lounge" class="gallery-card md:col-span-2 group relative rounded-2xl overflow-hidden bg-[#14100d] border border-[#2a2019] hover:border-amber-500/50 cursor-pointer shadow-xl hover:shadow-amber-950/40 aspect-[16/10] md:aspect-[16/9]">
+        <img src="gallery-workspace.jpg" alt="Remote Work & Black Coffee at Ceylon Brew House" class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-700" loading="lazy" />
+        <div class="absolute inset-0 bg-gradient-to-t from-[#0b0908] via-[#0b0908]/25 to-transparent opacity-80 group-hover:opacity-90 transition-opacity"></div>
+        <div class="absolute bottom-0 left-0 right-0 p-6 md:p-8 flex items-end justify-between">
+          <div>
+            <span class="text-[10px] uppercase tracking-widest text-amber-400 font-semibold">Lounge & Ambiance</span>
+            <h3 class="font-serif text-xl md:text-2xl font-bold text-white mt-1">Your Quiet Sanctuary in Kandy</h3>
+            <p class="text-stone-300 text-xs md:text-sm mt-1 max-w-lg">High-speed Wi-Fi, rustic timber tables, and steaming single-origin Americanos for inspired workdays.</p>
+          </div>
+          <span class="w-10 h-10 rounded-full bg-amber-500/20 border border-amber-500/40 text-amber-300 flex items-center justify-center shrink-0 group-hover:bg-amber-500 group-hover:text-stone-950 transition-all">
+            <i data-lucide="maximize-2" class="w-4 h-4"></i>
+          </span>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- CTA BANNER -->
+  <section class="py-16 px-6 max-w-5xl mx-auto">
+    <div class="bg-gradient-to-br from-[#181310] to-[#100d0a] border border-[#2d221b] rounded-3xl p-8 md:p-12 text-center space-y-5 relative overflow-hidden">
+      <div class="absolute top-0 right-0 w-72 h-72 bg-amber-600/10 blur-[90px] pointer-events-none rounded-full"></div>
+      <span class="text-xs font-semibold tracking-widest uppercase text-amber-500 relative z-10">Experience It Live</span>
+      <h2 class="font-serif text-3xl md:text-4xl font-bold text-white relative z-10">Visit Our Lounge Near Kandy Lake</h2>
+      <p class="text-stone-300 text-sm md:text-base max-w-xl mx-auto relative z-10">
+        Open daily from 07:00 AM – 10:00 PM. Reserve a private espresso tasting or drop by for a quiet cup.
+      </p>
+      <div class="pt-2 flex flex-wrap justify-center gap-4 relative z-10">
+        <a href="index.html#reserve" class="px-7 py-3.5 rounded-full bg-gradient-to-r from-amber-600 to-amber-700 hover:from-amber-500 hover:to-amber-600 text-stone-950 font-bold text-xs uppercase tracking-wider shadow-lg shadow-amber-950/50 transition-all">
+          Reserve a Table
+        </a>
+        <a href="index.html#menu" class="px-7 py-3.5 rounded-full bg-[#1b1511] hover:bg-[#251d17] border border-[#36281f] text-amber-300 font-semibold text-xs uppercase tracking-wider transition-all">
+          Explore Menu
+        </a>
+      </div>
+    </div>
+  </section>
+
+  <!-- FOOTER -->
+  <footer class="border-t border-[#201813] bg-[#090706] py-12 px-6 text-center text-xs text-stone-500">
+    <div class="max-w-7xl mx-auto flex flex-col sm:flex-row items-center justify-between gap-4">
+      <div class="flex items-center gap-2.5">
+        <img src="favicon.svg" alt="Ceylon Brew House" class="w-7 h-7 rounded-lg" />
+        <span class="font-serif text-sm font-bold tracking-wider text-stone-300">CEYLON BREW HOUSE</span>
+      </div>
+      <p>© 2026 Ceylon Brew House. Crafted with passion near Kandy Lake, Sri Lanka.</p>
+    </div>
+  </footer>
+
+  <!-- LIGHTBOX MODAL -->
+  <div id="lightbox" class="fixed inset-0 z-50 hidden bg-black/90 backdrop-blur-md flex items-center justify-center p-4" onclick="closeLightbox(event)">
+    <button onclick="closeLightbox(event, true)" class="absolute top-5 right-5 w-11 h-11 rounded-full bg-[#1b1612] border border-[#382b22] text-stone-200 hover:text-amber-400 flex items-center justify-center transition-colors z-10" aria-label="Close">
+      <i data-lucide="x" class="w-5 h-5"></i>
+    </button>
+    <button onclick="prevImage(event)" class="absolute left-4 md:left-8 w-11 h-11 rounded-full bg-[#1b1612]/90 border border-[#382b22] text-stone-200 hover:text-amber-400 flex items-center justify-center transition-colors z-10" aria-label="Previous">
+      <i data-lucide="chevron-left" class="w-5 h-5"></i>
+    </button>
+    <div class="max-w-5xl w-full flex flex-col items-center" onclick="event.stopPropagation()">
+      <img id="lightbox-img" src="" alt="" class="max-h-[78vh] w-auto rounded-2xl border border-[#33251c] shadow-2xl object-contain" />
+      <div class="mt-4 text-center">
+        <h4 id="lightbox-title" class="font-serif text-xl font-bold text-white"></h4>
+        <p id="lightbox-desc" class="text-stone-400 text-sm mt-1"></p>
+      </div>
+    </div>
+    <button onclick="nextImage(event)" class="absolute right-4 md:right-8 w-11 h-11 rounded-full bg-[#1b1612]/90 border border-[#382b22] text-stone-200 hover:text-amber-400 flex items-center justify-center transition-colors z-10" aria-label="Next">
+      <i data-lucide="chevron-right" class="w-5 h-5"></i>
+    </button>
+  </div>
+
+  <script>
+    const galleryItems = [
+      { src: 'gallery-lounge.jpg', title: 'The Volcanic Stone & Copper Lounge', desc: 'Warm pendant lights, handcrafted timber tables, and freshly brewed espresso near Kandy Lake.' },
+      { src: 'gallery-barista.jpg', title: 'Precision Espresso Tamping', desc: '92°C extraction calibrated for rich golden crema.' },
+      { src: 'gallery-tea-harvest.jpg', title: 'Two Leaves & A Bud', desc: 'Hand-plucked in the misty highlands of Sri Lanka.' },
+      { src: 'gallery-ceylon-tea.jpg', title: 'Liquid Amber Infusion', desc: 'Pure loose-leaf Ceylon black tea served on volcanic slate.' },
+      { src: 'gallery-kettle.jpg', title: 'Artisanal Copper Steep', desc: 'Slow-heated spring water for delicate aromatic extraction.' },
+      { src: 'gallery-pastry.jpg', title: 'Golden Flaky Short Eats', desc: 'Baked fresh with Ceylon cinnamon, cardamom & savory spice.' },
+      { src: 'gallery-workspace.jpg', title: 'Your Quiet Sanctuary in Kandy', desc: 'High-speed Wi-Fi, rustic timber tables, and steaming single-origin Americanos.' }
+    ];
+    let currentIndex = 0;
+
+    function openLightbox(idx) {
+      currentIndex = idx;
+      updateLightbox();
+      document.getElementById('lightbox').classList.remove('hidden');
+      document.body.style.overflow = 'hidden';
+    }
+    function closeLightbox(e, force) {
+      if (force || e.target.id === 'lightbox') {
+        document.getElementById('lightbox').classList.add('hidden');
+        document.body.style.overflow = '';
+      }
+    }
+    function updateLightbox() {
+      const item = galleryItems[currentIndex];
+      document.getElementById('lightbox-img').src = item.src;
+      document.getElementById('lightbox-img').alt = item.title;
+      document.getElementById('lightbox-title').textContent = item.title;
+      document.getElementById('lightbox-desc').textContent = item.desc;
+    }
+    function nextImage(e) {
+      e.stopPropagation();
+      currentIndex = (currentIndex + 1) % galleryItems.length;
+      updateLightbox();
+    }
+    function prevImage(e) {
+      e.stopPropagation();
+      currentIndex = (currentIndex - 1 + galleryItems.length) % galleryItems.length;
+      updateLightbox();
+    }
+    document.addEventListener('keydown', (e) => {
+      const lb = document.getElementById('lightbox');
+      if (lb.classList.contains('hidden')) return;
+      if (e.key === 'Escape') closeLightbox(e, true);
+      if (e.key === 'ArrowRight') nextImage(e);
+      if (e.key === 'ArrowLeft') prevImage(e);
+    });
+
+    function filterGallery(cat, btn) {
+      document.querySelectorAll('.filter-btn').forEach(b => {
+        b.className = 'filter-btn px-5 py-2 rounded-full text-xs font-semibold uppercase tracking-wider bg-[#181310] text-stone-300 border border-[#2d221b] hover:border-amber-500/50 hover:text-amber-300 transition-all';
+      });
+      btn.className = 'filter-btn active px-5 py-2 rounded-full text-xs font-semibold uppercase tracking-wider bg-amber-600 text-stone-950 shadow-lg shadow-amber-950/50 transition-all';
+
+      document.querySelectorAll('.gallery-card').forEach(card => {
+        if (cat === 'all' || card.dataset.category === cat) {
+          card.classList.remove('hidden');
+          setTimeout(() => card.classList.add('is-visible'), 20);
+        } else {
+          card.classList.add('hidden');
+        }
+      });
+    }
+
+    function toggleMobileMenu() {
+      document.getElementById('mobile-menu').classList.toggle('hidden');
+    }
+    function closeMobileMenu() {
+      document.getElementById('mobile-menu').classList.add('hidden');
+    }
+
+    window.addEventListener('DOMContentLoaded', () => {
+      lucide.createIcons();
+
+      // Scroll reveal for gallery cards
+      const obs = new IntersectionObserver((entries) => {
+        entries.forEach(entry => {
+          if (entry.isIntersecting) {
+            entry.target.classList.add('is-visible');
+            obs.unobserve(entry.target);
+          }
+        });
+      }, { threshold: 0.1 });
+      document.querySelectorAll('.gallery-card').forEach(el => obs.observe(el));
+
+      // Navbar scroll fill & progress bar
+      const navbar = document.getElementById('navbar');
+      const progressBar = document.getElementById('scroll-progress');
+      function updateScroll() {
+        if (progressBar) {
+          const scrollTop = window.scrollY;
+          const docHeight = document.documentElement.scrollHeight - window.innerHeight;
+          const progress = docHeight > 0 ? Math.min(100, Math.max(0, (scrollTop / docHeight) * 100)) : 0;
+          progressBar.style.width = progress + '%';
+        }
+        if (navbar) {
+          if (window.scrollY > 60) {
+            navbar.classList.add('navbar-scrolled');
+            navbar.classList.remove('navbar-top');
+          } else {
+            navbar.classList.remove('navbar-scrolled');
+            navbar.classList.add('navbar-top');
+          }
+        }
+      }
+      updateScroll();
+      let ticking = false;
+      window.addEventListener('scroll', () => {
+        if (!ticking) {
+          window.requestAnimationFrame(() => {
+            updateScroll();
+            ticking = false;
+          });
+          ticking = true;
+        }
+      }, { passive: true });
+    });
+  </script>
+</body>
+</html>

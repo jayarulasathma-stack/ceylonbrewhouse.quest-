@@ -23,4 +23,9 @@
       <image:caption>Artisanal Gift Boxes and Curated Hampers from Ceylon Brew House</image:caption>
     </image:image>
   </url>
+  <url>
+    <loc>https://ceylonbrewhouse.quest/gallery.html</loc>
+    <changefreq>weekly</changefreq>
+    <priority>0.8</priority>
+  </url>
 </urlset>
